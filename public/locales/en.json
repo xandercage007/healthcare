@@ -1,0 +1,20 @@
+{
+    "Auth":{
+        "Login":"Login",
+        "SignUp":"Sign up",
+        "LogOut":"Log out",
+        "WrongPassword":"Password is wrong!",
+        "Success":"You logged in"
+    },
+    "Path":{
+        "Home":"Home",
+        "Profile":"Profile"
+    },
+    "Labels":{
+        "EmailOrMobile":"Email or mobile",
+        "Password":"Password",
+        "FirstName":"First name",
+        "LastName":"Last name"
+        
+    }
+}
