@@ -25,7 +25,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
   ];
   return (
     <div className={`bg-[#fafafa]`}>
-      <div className={`flex-grow overflow-y-auto`} style={styleObject}>
+      <div className={`flex-grow overflow-y-auto pb-14`} style={styleObject}>
         {children}
       </div>
       <div
@@ -41,8 +41,9 @@ export default function NavbarLayout({ children, styleObject = {} }) {
           />
         )} */}
         <ul
-          className={`flex justify-between gap-3 w-full max-w-full relative py-3 pe-7 ps-9 z-50`}
+          className={`relative flex justify-between gap-3 w-full max-w-full relative py-3 pe-7 ps-9 z-50`}
         >
+          <div className="bg-white w-full h-10 absolute bottom-0 left-0"></div>
           {navbars.map((item) => {
             const isMatch = pathname === item.link;
             return (
@@ -56,7 +57,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                     ? "var(--primary-color)"
                     : "var(--background-page)",
                 }}
-                className="transition duration-500 flex justify-center items-center gap-1 rounded-full"
+                className="z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
               >
                 <Link
                   to={item.link}

@@ -62,12 +62,13 @@ export default function useCreateMuiTheme(){
       borderWidth:"1px"
     },
   }
-  const typographyFontFamilyPersian = language !== "en"?{fontFamily:"iransans, sans-serif",color:"white"}:{fontFamily:"iransans, Roboto, Helvetica, Arial, sans-serif",color:"white"}
+  const typographyFontFamilyPersian = language !== "en"?{fontFamily:"iransans, sans-serif",color:"white"}:{fontFamily:"iransans, Roboto, Helvetica, Arial, sans-serif",color:"white",button:{textTransform: 'none'}}
   const muiButton = {
 
         color: "--text-color", // رنگ متن دکمه‌ها
         background:"var(--secondary-color)",
-        minHeight:"3rem",
+        minHeight:"0",
+        minWidth:"0",
         border:"1px solid white"
       
   }

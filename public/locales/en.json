@@ -16,5 +16,9 @@
         "FirstName":"First name",
         "LastName":"Last name"
         
+    },
+    "Profile":{
+        "Welcome":"Good morning",
+        "Condition":"Your Condition"
     }
 }
