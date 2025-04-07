@@ -4,7 +4,7 @@ import {
   useAppDispatch,
   useAppSelector,
 } from "../../slices/reduxTypedHooks.ts";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/loadingAnimation.json";
 
 const defaultOptions = {

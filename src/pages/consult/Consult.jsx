@@ -13,7 +13,7 @@ import { useCreateChatMutation } from "./endpoints";
 import botProfile from "../../assets/images/logo.png";
 import { ArrowBack } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import typingAnimation from "../../assets/animations/typing.json";
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
