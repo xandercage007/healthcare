@@ -3,7 +3,7 @@ import NavbarLayout from "../layouts/NavbarLayout";
 const SignUp = React.lazy(() => import("./auth/SignUp"));
 const Profile = React.lazy(() => import("./profile/Profile"));
 const Reports = React.lazy(() => import("./reports/Reports"));
-const Menu = React.lazy(() => import("./Menu/Menu"));
+const Menu = React.lazy(() => import("./menu/Menu"));
 const Conditions = React.lazy(() => import("./conditions/Conditions"));
 const Login = React.lazy(() => import("./auth/Login"));
 const SplashScreen = React.lazy(() => import("./splash/SplashScreen"));
