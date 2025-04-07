@@ -23,7 +23,6 @@ export default function Items({ data }) {
       <Box
         sx={{
           display: "flex",
-          gap: "1",
           flexWrap: "wrap",
           justifyContent: "center",
           gap: ".5rem",
