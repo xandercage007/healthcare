@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowBackOutlined,
@@ -36,65 +36,87 @@ export default function NavbarLayout({ children, styleObject = {} }) {
     { icon: <Person2Outlined />, name: t("Path.Profile"), link: "/profile" },
     { icon: <WindowOutlined />, name: t("Path.Menu"), link: "/menu" },
   ];
+  const [isHidden, setIsHidden] = useState(false);
+
+  const handleScroll = () => {
+    const scrollY = window.scrollY;
+    // اگر اسکرول به پایین بره و از 200 پیکسل بیشتر بشه، کامپوننت رو مخفی کن
+    if (scrollY > 30) {
+      setIsHidden(true);
+    } else {
+      setIsHidden(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   return (
     <div className={` `}>
       <div
         className={`flex-grow overflow-y-auto pb-14 relative`}
         style={styleObject}
       >
-        {pathname !== "/" && (
-          <Box
-            sx={{
-              width: "100%",
-              position: "fixed",
-              top: 20,
-              px: 2,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "10px",
-                maxWidth: "10rem",
-                border: "2px solid white",
-                backgroundColor: "var(--background-page)",
-                borderRadius: "50%",
-                width: "2.8rem",
-                height: "2.8rem",
-              }}
-              onClick={(e) => nav(-1)}
-            >
-              <ArrowBackOutlined />
-              {/* <Typography>{t("Profile.Welcome")}</Typography> */}
-            </Box>
-            <Box>
-              {/* <Typography>
-                {pathname.split("/").toString().charAt(1).toUpperCase() +
-                  pathname.split("/").toString().slice(2)}
-              </Typography> */}
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "10px",
-                maxWidth: "10rem",
-                border: "2px solid white",
-                backgroundColor: "var(--background-page)",
-                borderRadius: "50%",
-                width: "2.8rem",
-                height: "2.8rem",
-              }}
-            >
-              <WindowOutlined />
-            </Box>
-          </Box>
+        {!isHidden && (
+          <>
+            {pathname !== "/" && (
+              <Box
+                sx={{
+                  width: "100%",
+                  position: "fixed",
+                  top: 20,
+                  px: 2,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "10px",
+                    maxWidth: "10rem",
+                    border: "2px solid white",
+                    backgroundColor: "var(--background-page)",
+                    borderRadius: "50%",
+                    width: "2.8rem",
+                    height: "2.8rem",
+                  }}
+                  onClick={(e) => nav(-1)}
+                >
+                  <ArrowBackOutlined />
+                  {/* <Typography>{t("Profile.Welcome")}</Typography> */}
+                </Box>
+                <Box>
+                  <Typography>
+                    {pathname.split("/").toString().charAt(1).toUpperCase() +
+                      pathname.split("/").toString().slice(2)}
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "10px",
+                    maxWidth: "10rem",
+                    border: "2px solid white",
+                    backgroundColor: "var(--background-page)",
+                    borderRadius: "50%",
+                    width: "2.8rem",
+                    height: "2.8rem",
+                  }}
+                >
+                  <WindowOutlined />
+                </Box>
+              </Box>
+            )}
+          </>
         )}
         {children}
       </div>
