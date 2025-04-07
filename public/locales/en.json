@@ -1,24 +1,79 @@
 {
-    "Auth":{
-        "Login":"Login",
-        "SignUp":"Sign up",
-        "LogOut":"Log out",
-        "WrongPassword":"Password is wrong!",
-        "Success":"You logged in"
-    },
-    "Path":{
-        "Home":"Home",
-        "Profile":"Profile"
-    },
-    "Labels":{
-        "EmailOrMobile":"Email or mobile",
-        "Password":"Password",
-        "FirstName":"First name",
-        "LastName":"Last name"
-        
-    },
-    "Profile":{
-        "Welcome":"Good morning",
-        "Condition":"Your Condition"
-    }
+  "Auth": {
+    "Login": "Login",
+    "SignUp": "Sign up",
+    "LogOut": "Log out",
+    "WrongPassword": "Password is wrong!",
+    "Success": "You logged in",
+    "EnterOtp": "Enter otp code",
+    "VerifyOtp": "Verify OTP",
+    "EditEmailOrPhone": "Edit email"
+  },
+  "Path": {
+    "Home": "Home",
+    "Profile": "Profile",
+    "Reports": "Reports",
+    "Menu": "Menu"
+  },
+  "Labels": {
+    "EmailOrMobile": "Email",
+    "Password": "Password",
+    "FirstName": "First name",
+    "LastName": "Last name",
+    "UserName": "Username",
+    "Cancel": "Cancel",
+    "Save": "Save",
+    "Date": "Date",
+    "Time": "Time",
+    "Pressure": "Pressure {{pressureType}}",
+    "Heart": "Heart rate (Bpm)",
+    "Oxygen": "Oxygen (%)",
+    "Glucose": "Glucose (mg/dl)",
+    "Weight": "Weight (kg)",
+    "Cholestrol": "Cholestrol (mg/dl)",
+    "Bmi": "Bmi"
+  },
+  "Profile": {
+    "Welcome": "Good morning",
+    "Condition": "Your Condition",
+    "AccountDetails": "Account details",
+    "Permissions": "Permissions",
+    "ChangePassword": "Change Password",
+    "Support": "Support",
+    "AboutUs": "About-Us",
+    "BirthDate": "Birth date",
+    "Gender": "Gender",
+    "Email": "Email",
+    "Height": "Height",
+    "Age": "Age",
+    "LogOut": "Log Out",
+    "FirstName": "First name",
+    "LastName": "Last name",
+    "Education": "Education"
+  },
+  "Home": {
+    "CheckUp": "Checkup",
+    "Consult": "AI Consult"
+  },
+  "Errors": {
+    "WrongPassword": "Password is wrong!",
+    "EmailInvalid": "Email is invalid!",
+    "UsernameNotAvailable": "Username not available",
+    "RequiredField": "{{fieldName}} is Required"
+  },
+  "Health": {
+    "Blood": " Blood pressure",
+    "Oxygen": " Oxygen pressure",
+    "Glucose": " Blood glucose",
+    "HeartRate": " Heart rate",
+    "Heart": "Heart",
+    "Weight": " Weight",
+    "Bpm": "Bpm",
+    "Lung": "Lung",
+    "Pancreas": "Pancreas",
+    "BloodSugar": "Blood sugar",
+    "Bmi": "Bmi",
+    "Cholestrol": "Cholestrol",
+    "DrugHistory": "Drug History"
+  }
 }

@@ -4,19 +4,97 @@ import {
   ChatBubbleOutlineOutlined,
   ChatBubbleRounded,
   ChatOutlined,
+  CloseOutlined,
   HealthAndSafety,
   MonitorHeart,
   MonitorHeartOutlined,
   NotificationsNone,
 } from "@mui/icons-material";
-import { Avatar, Box, Button, Typography } from "@mui/material";
-import React from "react";
+import {
+  Avatar,
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  Typography,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import { useDispatch, useSelector } from "react-redux";
+import NurseCall from "../NurseCall/NurseCall";
+import { setNurseCall } from "../../slices/generalSlice";
+import { useNavigate } from "react-router-dom";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
+import GaugeComponent from "react-gauge-component";
 export default function Header() {
   const { t } = useTranslation();
+  const [openCheckUp, setCheckUp] = useState(false);
+  const [randomPercent, setRandomPercent] = useState(10);
+  const { profile } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const nav = useNavigate();
+
+  const checkupHandler = () => {
+    setRandomPercent(Math.floor(Math.random() * 50));
+    setCheckUp(true);
+  };
+  const getButtonColor = () => {
+    if (randomPercent > 20) return "#FF0000";
+    if (randomPercent > 11) return "#F58B19";
+    if (randomPercent < 11) return "#00FF00";
+  };
   return (
     <div className="bg-[var(--bg-gray)] w-full h-72 rounded-b-[3rem] py-4 px-3 flex justify-between flex-col">
+      <Dialog open={openCheckUp}>
+        <DialogActions>
+          <IconButton onClick={(e) => setCheckUp(false)}>
+            <CloseOutlined />
+          </IconButton>
+        </DialogActions>
+        <DialogContent>
+          <GaugeComponent
+            value={randomPercent}
+            type="radial"
+            style={{ margin: "10px" }}
+            pointer={{ elastic: true }}
+            labels={{
+              tickLabels: {
+                type: "inner",
+                ticks: [{ value: 10 }, { value: 20 }],
+              },
+            }}
+            arc={{
+              padding: 0.02,
+              width: 0.3,
+              subArcs: [
+                {
+                  limit: 10,
+                  color: "#5BE12C",
+                  showTick: false,
+                },
+                {
+                  limit: 11,
+                  color: "#F5CD19",
+                  showTick: false,
+                },
+                {
+                  limit: 20,
+                  color: "#F58B19",
+                  showTick: false,
+                },
+                {
+                  limit: 100,
+                  color: "#EA4228",
+                  showTick: false,
+                },
+              ],
+            }}
+          />
+        </DialogContent>
+      </Dialog>
       <Box
         sx={{
           display: "flex",
@@ -38,7 +116,13 @@ export default function Header() {
               border: "2px solid white",
             }}
           />
-          <Typography>{t("Profile.Welcome")}</Typography>
+          <Typography>
+            {t("Profile.Welcome") +
+              " " +
+              profile.first_name +
+              " " +
+              profile.last_name}
+          </Typography>
         </Box>
         <Box
           sx={{
@@ -77,9 +161,10 @@ export default function Header() {
             pl: ".5rem",
             color: "var(--text-primary)",
             borderRadius: "3rem",
-            background: "var(--background-page)",
+            background: getButtonColor(),
             fontSize: ".7rem",
           }}
+          onClick={checkupHandler}
         >
           <MonitorHeartOutlined
             fontSize="medium"
@@ -91,9 +176,10 @@ export default function Header() {
               mr: "16px",
             }}
           />
-          {t("Auth.SignUp")}
+          {t("Home.CheckUp")}
         </Button>
         <Button
+          onClick={(e) => nav("/consult")}
           className=""
           sx={{
             outline: "3px solid white",
@@ -117,9 +203,10 @@ export default function Header() {
               mr: "16px",
             }}
           />
-          {t("Auth.SignUp")}
+          {t("Home.Consult")}
         </Button>
         <Button
+          onClick={(e) => dispatch(setNurseCall(true))}
           className=""
           sx={{
             minWidth: "0",

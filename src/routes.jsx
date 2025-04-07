@@ -16,22 +16,55 @@ export default function Routes() {
           element: layoutSelector.home,
         },
         {
-          path:"profile",
-          element:layoutSelector.profile
-        }
+          path: "profile",
+          element: layoutSelector.profile,
+        },
+        {
+          path: "reports",
+          element: layoutSelector.reports,
+        },
+        { path: "conditions", element: layoutSelector.conditions },
+        {
+          path: "menu",
+          element: layoutSelector.menu,
+        },
+        {
+          path: "information",
+          element: layoutSelector.information,
+        },
+        {
+          path: "consult",
+          element: layoutSelector.consult,
+        },
+        {
+          path: "heartConditions",
+          element: layoutSelector.heartConditions,
+        },
+        {
+          path: "lungConditions",
+          element: layoutSelector.lungConditions,
+        },
+        {
+          path: "pancreasConditions",
+          element: layoutSelector.pancreasConditions,
+        },
+        {
+          path: "bloodConditions",
+          element: layoutSelector.bloodConditions,
+        },
       ],
     },
     {
-      path:"/splash",
-      element:layoutSelector.splash
+      path: "/splash",
+      element: layoutSelector.splash,
     },
     {
       path: "/login",
       element: layoutSelector.login,
     },
     {
-      path:"/signUp",
-      element:layoutSelector.signUp
+      path: "/signUp",
+      element: layoutSelector.signUp,
     },
     {
       path: "*",

@@ -1,21 +1,76 @@
 import { Box } from '@mui/material'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-import Header from '../../components/Home/Header'
-import Items from '../../components/Home/Items'
-
-
+import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import Header from "../../components/Home/Header";
+import Items from "../../components/Home/Items";
+import { useSelector } from "react-redux";
+import {
+  useGetBloodOxygenMutation,
+  useGetBloodPressureMutation,
+  useGetBloodSugarMutation,
+  useGetBmiMutation,
+  useGetCholestrolMutation,
+  useGetDrugHistoryMutation,
+  useGetHeartRateMutation,
+  useGetWeightMutation,
+} from "./endpoints";
 
 export default function Home() {
-  const {t} = useTranslation()
+  const { t } = useTranslation();
+  const [getBloodPressure] = useGetBloodPressureMutation();
+  const [getBloodOxygen] = useGetBloodOxygenMutation();
+  const [getBloodSugar] = useGetBloodSugarMutation();
+  const [getHeartRate] = useGetHeartRateMutation();
+  const [getCholestrol] = useGetCholestrolMutation();
+  const [getBmi] = useGetBmiMutation();
+  const [getWeight] = useGetWeightMutation();
+  const [getDrugHistory] = useGetDrugHistoryMutation();
+  const [data, setData] = useState({
+    bloodPressure: [],
+    bloodSugar: [],
+    bloodOxygen: [],
+    cholestrol: [],
+    heartRate: [],
+    weight: [],
+    bmi: [],
+    drugHistory: [],
+  });
+  useEffect(() => {
+    getBloodPressure().then((res) =>
+      setData((prev) => ({ ...prev, bloodPressure: res.data?.data }))
+    );
+    getBloodOxygen().then((res) =>
+      setData((prev) => ({ ...prev, bloodOxygen: res.data?.data }))
+    );
+    getBloodSugar().then((res) =>
+      setData((prev) => ({ ...prev, bloodSugar: res.data?.data }))
+    );
+    getCholestrol().then((res) =>
+      setData((prev) => ({ ...prev, cholestrol: res.data?.data.results }))
+    );
+    getHeartRate().then((res) =>
+      setData((prev) => ({ ...prev, heartRate: res.data?.data }))
+    );
+    getWeight().then((res) =>
+      setData((prev) => ({ ...prev, weight: res.data?.data }))
+    );
+    getBmi().then((res) =>
+      setData((prev) => ({ ...prev, bmi: res.data?.data }))
+    );
+    getDrugHistory().then((res) =>
+      setData((prev) => ({ ...prev, drugHistory: res.data?.data }))
+    );
+  }, []);
   return (
-    <Box sx={{
-      display:"flex",
-      flexDirection:"column",
-      backgroundColor:"var(--color-white)"
-    }}>
-      <Header/>
-      <Items/>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: "var(--color-white)",
+      }}
+    >
+      <Header />
+      <Items data={data} />
     </Box>
-  )
+  );
 }

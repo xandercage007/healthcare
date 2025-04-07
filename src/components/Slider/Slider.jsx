@@ -15,38 +15,38 @@ export default function Slider() {
         );
       };
     const responsive = {
-        desktop: {
-          breakpoint: {
-            max: 3000,
-            min: 1024,
-          },
-          items: 1,
-          partialVisibilityGutter: 10,
+      desktop: {
+        breakpoint: {
+          max: 3000,
+          min: 1024,
         },
-        mobile: {
-          breakpoint: {
-            max: 464,
-            min: 0,
-          },
-          items: 1,
-          partialVisibilityGutter: 0,
+        items: 1,
+        partialVisibilityGutter: 0,
+      },
+      mobile: {
+        breakpoint: {
+          max: 464,
+          min: 0,
         },
-        tablet: {
-          breakpoint: {
-            max: 1024,
-            min: 464,
-          },
-          items: 1,
-          partialVisibilityGutter: 10,
+        items: 1,
+        partialVisibilityGutter: 0,
+      },
+      tablet: {
+        breakpoint: {
+          max: 1024,
+          min: 464,
         },
-      };
-  return (
-    <Carousel
-    customDot={<CustomDot/>}
-    partialVisbile={true}
+        items: 1,
+        partialVisibilityGutter: 0,
+      },
+    };
+    return (
+      <Carousel
+        customDot={<CustomDot />}
+        partialVisbile={true}
         responsive={responsive}
-        autoPlay={false}
-        rewind={false}
+        autoPlay={true}
+        rewind={true}
         rewindWithAnimation={true}
         shouldResetAutoplay
         customLeftArrow={
@@ -80,7 +80,7 @@ export default function Slider() {
         dotListClass={styles.dotList}
         draggable={true}
         focusOnSelect={false}
-        infinite={false}
+        infinite={true}
         itemClass={styles.item}
         keyBoardControl
         minimumTouchDrag={80}
@@ -91,10 +91,9 @@ export default function Slider() {
         renderDotsOutside={true}
         showDots={true}
       >
-        
-        <SliderItem/>
-        <SliderItem/>
-        <SliderItem/>
+        <SliderItem />
+        <SliderItem />
+        <SliderItem />
       </Carousel>
-  )
+    );
 }

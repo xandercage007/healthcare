@@ -1,12 +1,64 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    authorized:true,
+  authorized: false,
+  otpSend: false,
+  code: "",
+  username: "",
+  password: "",
+  email_or_phone: "",
+  token_type: "register",
+  profile: {
+    gender: "",
+    birthdate: "",
+    first_name: "",
+    last_name: "",
+    zip_code: "",
+    address: "",
+    contracting_party_center_id: 0,
+    education: "",
+    get_full_name: "",
+    email: "",
+    username: "",
+  },
 };
 
 export const authSlice = createSlice({
-  name:"auth",
+  name: "auth",
   initialState,
-  reducers:{}
+  reducers: {
+    setLoginInfoAction: (state, action) => {
+      state.username = action.payload.username;
+      state.password = action.payload.password;
+    },
+    setSignUpInfoAction: (state, { payload }) => {
+      state.email_or_phone = payload.email_or_phone;
+      state.username = payload.username;
+    },
+    isAuthAction: (state, action) => {
+      state.authorized = action.payload;
+    },
+    logOutAction: (state, action) => {
+      state.authorized = false;
+      localStorage.clear();
+      location.replace("/login");
+    },
+    setOtpAction: (state, action) => {
+      state.otpSend = true;
+      state.code = action.payload;
+    },
+    setProfileInfoAction: (state, { payload }) => {
+      state.profile = { ...state.profile, ...payload };
+    },
+  },
 });
-export default authSlice.reducer
+export const {
+  loginAction,
+  isAuthAction,
+  logOutAction,
+  setOtpAction,
+  setLoginInfoAction,
+  setProfileInfoAction,
+  setSignUpInfoAction,
+} = authSlice.actions;
+export default authSlice.reducer;

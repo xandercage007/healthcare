@@ -1,8 +1,10 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
+  ArrowBackOutlined,
   Description,
   DescriptionOutlined,
+  Grid3x3Outlined,
   Home,
   HomeMaxOutlined,
   Menu,
@@ -12,83 +14,158 @@ import {
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
+import { Avatar, Box, Typography } from "@mui/material";
 
 export default function NavbarLayout({ children, styleObject = {} }) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
-
+  const nav = useNavigate();
+  const noNavBar = [
+    "/pancreasConditions",
+    "/bloodConditions",
+    "/lungConditions",
+    "/heartConditions",
+  ];
   const navbars = [
     { icon: <Home />, name: t("Path.Home"), link: "/" },
-    { icon: <DescriptionOutlined />, name: t("Path.Report")},
+    {
+      icon: <DescriptionOutlined />,
+      name: t("Path.Reports"),
+      link: "/reports",
+    },
     { icon: <Person2Outlined />, name: t("Path.Profile"), link: "/profile" },
-    { icon: <WindowOutlined />, name: t("Path.Menu") },
+    { icon: <WindowOutlined />, name: t("Path.Menu"), link: "/menu" },
   ];
   return (
-    <div className={`bg-[#fafafa]`}>
-      <div className={`flex-grow overflow-y-auto pb-14`} style={styleObject}>
+    <div className={` `}>
+      <div
+        className={`flex-grow overflow-y-auto pb-14 relative`}
+        style={styleObject}
+      >
+        {pathname !== "/" && (
+          <Box
+            sx={{
+              width: "100%",
+              position: "fixed",
+              top: 20,
+              px: 2,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+                maxWidth: "10rem",
+                border: "2px solid white",
+                backgroundColor: "var(--background-page)",
+                borderRadius: "50%",
+                width: "2.8rem",
+                height: "2.8rem",
+              }}
+              onClick={(e) => nav(-1)}
+            >
+              <ArrowBackOutlined />
+              {/* <Typography>{t("Profile.Welcome")}</Typography> */}
+            </Box>
+            <Box>
+              {/* <Typography>
+                {pathname.split("/").toString().charAt(1).toUpperCase() +
+                  pathname.split("/").toString().slice(2)}
+              </Typography> */}
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+                maxWidth: "10rem",
+                border: "2px solid white",
+                backgroundColor: "var(--background-page)",
+                borderRadius: "50%",
+                width: "2.8rem",
+                height: "2.8rem",
+              }}
+            >
+              <WindowOutlined />
+            </Box>
+          </Box>
+        )}
         {children}
       </div>
-      <div
-        // onClick={() => dispatch(backDropFloatingAction(false))}
-        className={`w-full h-full z-40 bg-[#fafafa] fixed top-0 bottom-0 ${
-          false ? "opacity-80 visible" : "opacity-0 invisible"
-        } transition-all duration-300`}
-      ></div>
-      <div className={`w-full fixed bottom-0 z-50`}>
-        {/* {floatingButton && (
+      {!noNavBar.includes(pathname) && (
+        <>
+          <div
+            // onClick={() => dispatch(backDropFloatingAction(false))}
+            className={`w-full h-full z-40 bg-[#fafafa] fixed top-0 bottom-0 ${
+              false ? "opacity-80 visible" : "opacity-0 invisible"
+            } transition-all duration-300`}
+          ></div>
+          <div className={`w-full fixed bottom-0 z-50`}>
+            {/* {floatingButton && (
           <FloatingButton
             onClicked={() => dispatch(backDropFloatingAction(false))}
           />
         )} */}
-        <ul
-          className={`relative flex justify-between gap-3 w-full max-w-full relative py-3 pe-7 ps-9 z-50`}
-        >
-          <div className="bg-white w-full h-10 absolute bottom-0 left-0"></div>
-          {navbars.map((item) => {
-            const isMatch = pathname === item.link;
-            return (
-              <motion.li
-                initial={{ width:"3rem", height: "3rem" }}
-                animate={{ width: isMatch ? "8rem" : "3rem", height: "3rem" }}
-                transition={{  duration: .3, ease: "easeOut" }}
-                key={item.name}
-                style={{
-                  backgroundColor: isMatch
-                    ? "var(--primary-color)"
-                    : "var(--background-page)",
-                }}
-                className="z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
-              >
-                <Link
-                  to={item.link}
-                  className={`flex justify-center items-center gap-2 cursor-pointer`}
-                >
-                  <span
-                    className={`${
-                      isMatch
-                        ? "text-[color:var(--color-white)]"
-                        : "text-[color:var(--text-primary)]"
-                    }`}
+            <ul
+              className={`relative flex justify-between gap-3 w-full max-w-full relative py-3 pe-7 ps-9 z-50  `}
+            >
+              <div className="bg-white w-full h-10 absolute bottom-0 left-0"></div>
+              {navbars.map((item) => {
+                const isMatch = pathname === item.link;
+                return (
+                  <motion.li
+                    initial={{ width: "3rem", height: "3rem" }}
+                    animate={{
+                      width: isMatch ? "8rem" : "3rem",
+                      height: "3rem",
+                    }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    key={item.name}
+                    style={{
+                      backgroundColor: isMatch
+                        ? "var(--primary-color)"
+                        : "var(--background-page)",
+                    }}
+                    className="z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
                   >
-                    {item.icon}
-                  </span>
-                  {isMatch && (
-                    <span
-                      className={`select-none ${
-                        isMatch
-                          ? "text-[color:var(--color-white)]"
-                          : "text-[color:var(--text-primary)]"
-                      }`}
+                    <Link
+                      to={item.link}
+                      className={`flex justify-center items-center gap-2 cursor-pointer`}
                     >
-                      {item.name}
-                    </span>
-                  )}
-                </Link>
-              </motion.li>
-            );
-          })}
-        </ul>
-      </div>
+                      <span
+                        className={`${
+                          isMatch
+                            ? "text-[color:var(--color-white)]"
+                            : "text-[color:var(--text-primary)]"
+                        }`}
+                      >
+                        {item.icon}
+                      </span>
+                      {isMatch && (
+                        <span
+                          className={`select-none ${
+                            isMatch
+                              ? "text-[color:var(--color-white)]"
+                              : "text-[color:var(--text-primary)]"
+                          }`}
+                        >
+                          {item.name}
+                        </span>
+                      )}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </div>
+        </>
+      )}
     </div>
   );
 }

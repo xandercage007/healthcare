@@ -19,13 +19,13 @@ export default function SplashScreen() {
   const handleSignUp = () => {
     nav("/signUp");
   };
-  
+
   return (
     <div
-      className="flex justify-between flex-col gap-2 p-4 max-h-dvh max-w-md h-dvh overflow-hidden bg-primary-color relative"
-      sx={{
-        background: bgDna,
-      }}
+      className="flex justify-between flex-col gap-2 p-4 max-h-dvh h-dvh overflow-hidden bg-primary-color relative"
+      // sx={{
+      //   background: bgDna,
+      // }}
     >
       <Typography
         sx={{
@@ -43,7 +43,7 @@ export default function SplashScreen() {
       className="w-full z-50 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
         <img className=" transform -scale-x-100 object-cover" src={bgDna} alt="bg" />
       </motion.div> */}
-      <Slider/>
+      <Slider />
 
       <div className="flex justify-center p-1">
         <div className="bg-white p-2 rounded-full">
