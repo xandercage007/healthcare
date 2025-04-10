@@ -75,8 +75,8 @@ export default function SignUp() {
       >
         {t("Auth.SignUp")}
       </Typography>
-      <div className="absolute -right-28 -top-48 bg-blue-700 w-80 h-80 rounded-full" />
-      <div className="absolute -right-[15%] -bottom-[65%] bg-blue-400 w-[600px] h-[600px] rounded-full" />
+      <div className="absolute -right-28 -top-48 bg-[#00cec9] w-80 h-80 rounded-full" />
+      <div className="absolute -right-[15%] -bottom-[65%] bg-[#00b894] w-[600px] h-[600px] rounded-full" />
       <TextField
         {...register("email_or_phone")}
         label={t("Labels.EmailOrMobile")}

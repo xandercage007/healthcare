@@ -6,7 +6,8 @@ import {
   Typography,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import Lottie from "lottie-react";
+import Lottie from "react-lottie";
+
 import animationData from "../../assets/animations/nurseCall.json";
 import { useDispatch, useSelector } from "react-redux";
 import { setNurseCall } from "../../slices/generalSlice";

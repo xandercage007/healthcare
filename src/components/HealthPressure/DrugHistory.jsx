@@ -31,7 +31,6 @@ export default function DrugHistory() {
       },
     ],
     is_contraceptives_history: false,
-    contraceptives_years: "",
     medicine_for_diabetes: "",
   });
 
@@ -153,7 +152,7 @@ export default function DrugHistory() {
             </Box>
           ))}
 
-        <FormControlLabel
+        {/* <FormControlLabel
           control={
             <Checkbox
               checked={form.is_contraceptives_history}
@@ -163,9 +162,9 @@ export default function DrugHistory() {
             />
           }
           label="Do you have a history of using contraceptives?"
-        />
+        /> */}
 
-        {form.is_contraceptives_history && (
+        {/* {form.is_contraceptives_history && (
           <TextField
             type="number"
             label="Years of Contraceptive Use"
@@ -174,9 +173,9 @@ export default function DrugHistory() {
               handleChange("contraceptives_years", e.target.value)
             }
           />
-        )}
+        )} */}
 
-        <TextField
+        {/* <TextField
           select
           label="Medicine for Diabetes"
           value={form.medicine_for_diabetes}
@@ -189,7 +188,7 @@ export default function DrugHistory() {
               {option}
             </MenuItem>
           ))}
-        </TextField>
+        </TextField> */}
 
         <Button
           variant="contained"

@@ -1,15 +1,41 @@
-import { Bloodtype, FavoriteBorder, HeartBroken } from "@mui/icons-material";
-import { Box, Button, Typography } from "@mui/material";
+import {
+  Bloodtype,
+  Close,
+  FavoriteBorder,
+  HeartBroken,
+} from "@mui/icons-material";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  IconButton,
+  Typography,
+} from "@mui/material";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
+import BloodPresChart from "../Charts/BloodPresChart";
 
 export default function ConditionsCard({ data = [], title = "", icon }) {
   const params = useLocation();
+  const [open, setOpen] = useState(false);
 
   return (
     <Box className="w-full flex justify-between items-center relative h-16 bg-[var(--bg-gray)] rounded-[20px] ">
+      <Dialog open={open}>
+        <DialogActions>
+          <IconButton onClick={(e) => setOpen(false)}>
+            <Close />
+          </IconButton>
+        </DialogActions>
+        <DialogContent>
+          <BloodPresChart data={data} />
+        </DialogContent>
+      </Dialog>
       <Box
+        onClick={(e) => setOpen(true)}
         sx={{
           marginInline: "auto",
           backgroundColor: "transparent",

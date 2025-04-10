@@ -5,19 +5,27 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  TextField,
 } from "@mui/material";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import ReactCodeInput from "react-code-input";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { setOtpAction } from "../../slices/authSlice";
 import {
+  useResetPasswordMutation,
   useSendOtpMutation,
   useVerifyOtpMutation,
 } from "../../pages/auth/endpoints";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
-export default function Otp({ open, setOpen, urlTo = "/" }) {
+export default function Otp({
+  open,
+  setOpen,
+  urlTo = "/",
+  resetPassword = false,
+}) {
   const { t } = useTranslation();
   const { code, username, email_or_phone, token_type } = useSelector(
     (state) => state.auth
@@ -25,29 +33,51 @@ export default function Otp({ open, setOpen, urlTo = "/" }) {
   const nav = useNavigate();
   const dispatch = useDispatch();
   const [verifyOtp] = useVerifyOtpMutation();
+  const [createResetPassword] = useResetPasswordMutation();
+  const [new_password, setNewPassword] = useState("");
   const handleCodeInputChange = (value) => {
     dispatch(setOtpAction(value));
   };
   const handleVerifyOtp = () => {
-    verifyOtp({ code, username, email_or_phone, token_type })
-      .then((res) => {
-        localStorage.setItem("token", res.data.data.tokens.access);
-        localStorage.setItem("refresh", res.data.data.tokens.refresh);
-        nav(urlTo, { replace: true });
-      })
-      .catch((res) => {
-        console.log(res);
-      });
+    resetPassword
+      ? createResetPassword({
+          code,
+          email_or_phone,
+          username,
+          new_password,
+        }).then((res) => {
+          if (res.data.status === 200) {
+            toast.success("Your password is changed");
+          }
+        })
+      : verifyOtp({ code, username, email_or_phone, token_type })
+          .then((res) => {
+            localStorage.setItem("token", res.data.data.tokens.access);
+            localStorage.setItem("refresh", res.data.data.tokens.refresh);
+            nav(urlTo, { replace: true });
+          })
+          .catch((res) => {
+            console.log(res);
+          });
   };
-  useEffect(() => {
-    if (code.length == 6) {
-      handleVerifyOtp();
-    }
-  }, [code]);
+  // useEffect(() => {
+  //   if (code.length == 6) {
+  //     handleVerifyOtp();
+  //   }
+  // }, [code]);
   return (
     <Dialog open={open}>
       <DialogTitle textAlign={"center"}>{t("Auth.EnterOtp")}</DialogTitle>
-      <DialogContent sx={{ width: "100%" }}>
+      <DialogContent
+        sx={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexDirection: "column",
+          gap: 4,
+        }}
+      >
         <ReactCodeInput
           type={"tel"}
           name={"Code"}
@@ -68,6 +98,14 @@ export default function Otp({ open, setOpen, urlTo = "/" }) {
           value={code}
           onChange={(value) => handleCodeInputChange(value)}
         />
+        {resetPassword && (
+          <TextField
+            name="new_password"
+            type="password"
+            label={"New password"}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+        )}
       </DialogContent>
       <DialogActions>
         <Button startIcon={<Lock />} onClick={handleVerifyOtp}>

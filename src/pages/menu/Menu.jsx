@@ -7,6 +7,8 @@ import {
   MedicationOutlined,
   Monitor,
   MonitorHeartOutlined,
+  Report,
+  ReportOffOutlined,
   Scale,
 } from "@mui/icons-material";
 import {
@@ -45,6 +47,8 @@ import WeightRecord from "../../components/HealthPressure/WeightRecord";
 import Bmi from "../../components/HealthPressure/Bmi";
 import Cholestrol from "../../components/HealthPressure/Cholestrol";
 import DrugHistory from "../../components/HealthPressure/DrugHistory";
+import ChdRecord from "../../components/HealthPressure/ChdRecord";
+import DiseasesRecord from "../../components/HealthPressure/DiseasesRecord";
 
 export default function Menu() {
   const { t } = useTranslation();
@@ -103,6 +107,18 @@ export default function Menu() {
       icon: <DragHandleOutlined />,
       color: "#1289A7",
     },
+    // {
+    //   id: "chd",
+    //   title: t("Health.Chd"),
+    //   icon: <Report />,
+    //   color: "#1289A7",
+    // },
+    {
+      id: "diseases",
+      title: t("Health.Diseases"),
+      icon: <ReportOffOutlined />,
+      color: "#1289A7",
+    },
   ];
   // useEffect(() => {
   //   getUser().then((res) => {
@@ -128,6 +144,8 @@ export default function Menu() {
             {selectedItem?.id === "bmi" && <Bmi />}
             {selectedItem?.id === "cholestrol" && <Cholestrol />}
             {selectedItem?.id === "drughistory" && <DrugHistory />}
+            {/* {selectedItem?.id === "chd" && <ChdRecord />} */}
+            {selectedItem?.id === "diseases" && <DiseasesRecord />}
           </div>
         </SheetContent>
       </Sheet>

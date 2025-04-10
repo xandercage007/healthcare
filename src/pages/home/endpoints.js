@@ -90,6 +90,17 @@ const homeEndpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    getCheckUp: builder.mutation({
+      query() {
+        return {
+          url: "/heart-predictions/api/v1/chd-calculate/",
+          method: "GET",
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
   }),
 });
 export const {
@@ -101,4 +112,5 @@ export const {
   useGetHeartRateMutation,
   useGetWeightMutation,
   useGetDrugHistoryMutation,
+  useGetCheckUpMutation,
 } = homeEndpoints;

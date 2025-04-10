@@ -10,6 +10,7 @@ import { ToastContainer } from "react-toastify";
 import useCreateMuiTheme from "./hooks/useCreateMuiTheme";
 import { useSelector } from "react-redux";
 import NurseCall from "./components/NurseCall/NurseCall";
+import TrackPageView from "./components/GoogleTagManager/TrackPageView";
 function App() {
   const dir = () => "ltr";
   const theme = useCreateMuiTheme();

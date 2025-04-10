@@ -9,12 +9,18 @@ import {
 import { AnimatePresence,motion } from "framer-motion";
 import { useCheckTokenMutation } from "../pages/auth/endpoints";
 import { isAuthAction } from "../slices/authSlice";
+import ReactGA from "react-ga4";
+
 export default function ProtecedRoute() {
   const location = useLocation();
   const dispatch = useDispatch();
   const nav = useNavigate();
   const [checkToken] = useCheckTokenMutation();
   const authorized = useSelector((state) => state.auth.authorized);
+  useEffect(() => {
+    ReactGA.send({ hitType: "pageview", page: location.pathname });
+  }, [location]);
+
   useEffect(() => {
     checkToken({ refresh: localStorage.getItem("refresh") })
       .then((res) => {
@@ -35,7 +41,7 @@ export default function ProtecedRoute() {
           nav("/login");
         }
       });
-  }, [authorized]);
+  }, []);
   if (!authorized) return null;
   if (authorized)
     return (

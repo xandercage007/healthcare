@@ -40,7 +40,7 @@ export default function LungConditions() {
       >
         <Typography variant="h6" mb={2}></Typography>
 
-        <Divider textAlign="left" sx={{ my: 2 }}>
+        {/* <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Medicine Allergies" variant="outlined" />
         </Divider>
         <InfoRow
@@ -55,16 +55,16 @@ export default function LungConditions() {
               )
             )}
           </Stack>
-        )}
+        )} */}
 
-        <Divider textAlign="left" sx={{ my: 2 }}>
+        {/* <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Medicine Use History" variant="outlined" />
         </Divider>
         <Stack spacing={0.5}>
           {(data?.drugHistory?.medicine_use_history || []).map((item, i) => (
             <InfoRow key={i} label={`Medicine ${i + 1}`} value={item} />
           ))}
-        </Stack>
+        </Stack> */}
 
         <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Drug Use History" variant="outlined" />
@@ -90,7 +90,7 @@ export default function LungConditions() {
             </Box>
           ))}
 
-        <Divider textAlign="left" sx={{ my: 2 }}>
+        {/* <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Contraceptives" variant="outlined" />
         </Divider>
         <InfoRow
@@ -102,7 +102,7 @@ export default function LungConditions() {
             label="Years of Use"
             value={data?.drugHistory?.contraceptives_years}
           />
-        )}
+        )} */}
 
         <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Diabetes" variant="outlined" />

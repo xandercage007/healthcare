@@ -98,6 +98,30 @@ const pressursEndpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    createCHD: builder.mutation({
+      query(body) {
+        return {
+          url: "/heart-predictions/api/v3/chd-algorithm/",
+          method: "POST",
+          data: body,
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
+    createDisases: builder.mutation({
+      query(body) {
+        return {
+          url: "/checkups/api/diseases-history/create/",
+          method: "POST",
+          data: body,
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
   }),
 });
 export const {
@@ -109,4 +133,6 @@ export const {
   useCreateBmiMutation,
   useCreateCholestrolMutation,
   useCreateDrugHistoryMutation,
+  useCreateCHDMutation,
+  useCreateDisasesMutation,
 } = pressursEndpoints;

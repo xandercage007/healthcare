@@ -65,6 +65,24 @@ const authEdnpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    forgotPassword: builder.mutation({
+      query({ ...body }) {
+        return {
+          url: "/accounts/api/forget-password/",
+          method: "POST",
+          data: body,
+        };
+      },
+    }),
+    resetPassword: builder.mutation({
+      query({ ...body }) {
+        return {
+          url: "/accounts/api/reset-password/",
+          method: "POST",
+          data: body,
+        };
+      },
+    }),
   }),
 });
 export const {
@@ -74,4 +92,6 @@ export const {
   useSendOtpMutation,
   useVerifyOtpMutation,
   useInitUserMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
 } = authEdnpoints;

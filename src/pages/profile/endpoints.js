@@ -24,8 +24,23 @@ const profileEndpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    changePassword: builder.mutation({
+      query({ ...body }) {
+        return {
+          url: "/accounts/api/change-password/",
+          method: "PATCH",
+          data: body,
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
   }),
 });
 
-export const { useGetUserInfoQuery, useGetUserInfoFetchMutation } =
-  profileEndpoints;
+export const {
+  useGetUserInfoQuery,
+  useGetUserInfoFetchMutation,
+  useChangePasswordMutation,
+} = profileEndpoints;

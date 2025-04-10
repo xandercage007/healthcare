@@ -8,6 +8,8 @@ import {
   PasswordOutlined,
   PermIdentitySharp,
   Person,
+  PrivacyTip,
+  Report,
   Support,
   SupportAgent,
   SupportAgentOutlined,
@@ -29,6 +31,12 @@ import { useGetUserInfoFetchMutation, useGetUserInfoQuery } from "./endpoints";
 import { logOutAction, setProfileInfoAction } from "../../slices/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment/moment";
+import ProfileInfo from "../../components/ProfileItems/ProfileInfo";
+import SupportProfile from "../../components/ProfileItems/SupportProfile";
+import AboutUs from "../../components/ProfileItems/AboutUs";
+import PrivacyAndPolicies from "../../components/ProfileItems/PrivacyAndPolicies";
+import ChangePassword from "../../components/ProfileItems/ChangePassword";
+import ChdRecord from "../../components/HealthPressure/ChdRecord";
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -45,9 +53,9 @@ export default function Profile() {
       color: "rgb(10, 189, 227)",
     },
     {
-      id: "permissions",
-      title: t("Profile.Permissions"),
-      icon: <Key />,
+      id: "privacy",
+      title: t("Profile.Privacy"),
+      icon: <PrivacyTip />,
       color: "rgb(255, 159, 67)",
     },
     {
@@ -79,7 +87,10 @@ export default function Profile() {
     if (
       item.id === "account" ||
       item.id === "aboutus" ||
-      item.id === "support"
+      item.id === "support" ||
+      item.id === "privacy" ||
+      item.id === "password" ||
+      item.id === "chd"
     ) {
       setOpen(true);
     }
@@ -91,56 +102,15 @@ export default function Profile() {
           <h2 className="text-xl font-bold">{selectedItem?.title}</h2>
           <div className="mt-2 text-gray-600">
             {selectedItem?.id === "account" && (
-              <Box className={""}>
-                <List>
-                  <ListItem className="flex flex-col gap-1 !items-start">
-                    <Typography fontWeight={700}>
-                      {t("Profile.BirthDate")}
-                    </Typography>
-                    <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-                      {profile.birthdate}
-                    </Typography>
-                  </ListItem>
-                  <Divider />
-                  <ListItem className="flex flex-col gap-1 !items-start">
-                    <Typography fontWeight={700}>
-                      {t("Profile.Gender")}
-                    </Typography>
-                    <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-                      {profile.gender}
-                    </Typography>
-                  </ListItem>
-                  <Divider />
-                  <ListItem className="flex flex-col gap-1 !items-start">
-                    <Typography fontWeight={700}>
-                      {t("Profile.Email")}
-                    </Typography>
-                    <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-                      {profile.email}
-                    </Typography>
-                  </ListItem>
-                  <Divider />
-                  <ListItem className="flex flex-col gap-1 !items-start">
-                    <Typography fontWeight={700}>
-                      {t("Profile.Education")}
-                    </Typography>
-                    <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-                      {profile?.education}
-                    </Typography>
-                  </ListItem>
-                  <Divider />
-                  <ListItem className="flex flex-col gap-1 !items-start">
-                    <Typography fontWeight={700}>{t("Profile.Age")}</Typography>
-                    <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-                      {moment().diff(profile.birthdate, "year")}
-                    </Typography>
-                  </ListItem>
-                  <Divider />
-                </List>
-              </Box>
+              <ProfileInfo profile={profile} />
             )}
-            {selectedItem?.id === "support" && <Box></Box>}
-            {selectedItem?.id === "aboutus" && <Box></Box>}
+            {selectedItem?.id === "support" && <SupportProfile />}
+            {selectedItem?.id === "aboutus" && <AboutUs />}
+            {selectedItem?.id === "privacy" && <PrivacyAndPolicies />}
+            {selectedItem?.id === "password" && (
+              <ChangePassword setOpen={setOpen} />
+            )}
+            {selectedItem?.id === "chd" && <ChdRecord />}
           </div>
         </SheetContent>
       </Sheet>

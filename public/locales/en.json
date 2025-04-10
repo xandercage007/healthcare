@@ -7,7 +7,8 @@
     "Success": "You logged in",
     "EnterOtp": "Enter otp code",
     "VerifyOtp": "Verify OTP",
-    "EditEmailOrPhone": "Edit email"
+    "EditEmailOrPhone": "Edit email",
+    "ForgotPassword": "Forgot password ?"
   },
   "Path": {
     "Home": "Home",
@@ -39,6 +40,8 @@
     "AccountDetails": "Account details",
     "Permissions": "Permissions",
     "ChangePassword": "Change Password",
+    "OldPassword": "Old password",
+    "NewPassword": "New Password",
     "Support": "Support",
     "AboutUs": "About-Us",
     "BirthDate": "Birth date",
@@ -49,7 +52,9 @@
     "LogOut": "Log Out",
     "FirstName": "First name",
     "LastName": "Last name",
-    "Education": "Education"
+    "Education": "Education",
+    "Terms": "Terms & conditions",
+    "Privacy": "Privacy & policies"
   },
   "Home": {
     "CheckUp": "Checkup",
@@ -74,6 +79,22 @@
     "BloodSugar": "Blood sugar",
     "Bmi": "Bmi",
     "Cholestrol": "Cholestrol",
-    "DrugHistory": "Drug History"
+    "DrugHistory": "Drug History",
+    "Chd": "Predicts the risk of CHD",
+    "Diseases": "Diseases History"
+  },
+  "General": {
+    "SupportTitle": "Need assistance or have a question about our program? Our dedicated team is here to help.",
+    "SupportTitle2": "For quick support and effective solutions, feel free to contact us.",
+    "SupportTel": "Reach out to us directly at {{phone}}",
+    "SupportEmail": "send us an email at {{email}}",
+    "AboutUsDescription": "vivexa Health Monitoring Platform is a pioneering startup that leverages artificial intelligence and innovative technology to enhance the quality and accessibility of healthcare services. This platform utilizes AI to analyze patient medical records, provide personalized and early diagnoses, and improve overall health outcomes. The startup enables real-time patient health monitoring through smart devices and employs cloud-based services to increase its efficiency and effectiveness. It integrates data and analytics to support informed decision-making. Overall, Balin Virtual Healthcare Platform is a powerful solution that empowers both patients and healthcare providers to shift their focus from treatment to prevention, ultimately reducing healthcare costs.",
+    "TermsAndConditions": "Vivexa is a smart self-care solution designed for individuals who use self-monitoring devices and companion apps to track their health data.Using the Vivexa app implies your acceptance of remote monitoring; however, it is not a substitute for in-person medical consultations.You are solely responsible for the accuracy and reliability of the information you provide to the app. Vivexa accepts no liability for any errors resulting from inaccurate or misleading data.Please refrain from uploading any illegal, offensive, or rights-infringing content.",
+    "PrivacyDescriptions": "Vivexa places great importance on user privacy and protects all your personal and medical information using high security standards. The collected data is used solely for the purpose of delivering remote healthcare and medical services, and will never be shared with any third party or organization without your consent. By using this application, you agree to these policies."
+  },
+  "ToastMessage": {
+    "SuccessRegister": "Registration successfully",
+    "SuccessLogin": "Login successfully",
+    "SuccessChangePassword": "Your password changed successfully"
   }
 }

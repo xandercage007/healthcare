@@ -34,12 +34,12 @@ export default function Items({ data }) {
           data={data}
           urlTo="heartConditions"
         />
-        <CardItem
+        {/* <CardItem
           image={blood}
           title={t("Health.BloodSugar")}
           data={data}
           urlTo="bloodConditions"
-        />
+        /> */}
         <CardItem
           image={cancer}
           title={t("Health.Lung")}
