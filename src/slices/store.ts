@@ -14,8 +14,6 @@ import generalSlice from "./generalSlice";
 const authMiddleware = (api) => (next) => (action) => {
   if (isRejectedWithValue(action)) {
     if (action.payload.status === 401) {
-      // api.dispatch(logoutAction());
-      // logout()
     } else {
       action.meta.arg.endpointName !== "getDrugHistory" &&
         toast.error(
@@ -30,7 +28,6 @@ const authMiddleware = (api) => (next) => (action) => {
   }
   if (isAsyncThunkAction(action)) {
     // @ts-ignore
-    console.log(action);
 
     if (action.meta.arg.endpointName !== "createChat")
       api.dispatch(backDropAction(isPending(action)));
