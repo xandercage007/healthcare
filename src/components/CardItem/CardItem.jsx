@@ -10,6 +10,8 @@ export default function CardItem({ image, title, data, urlTo }) {
     <Box
       onClick={(e) => {
         setShowArrow(true);
+        urlTo !== "bloodConditions" &&
+          nav(`/${urlTo}`, { state: { image, title, data } });
       }}
       className="bg-[--background-page] w-full max-w-40 h-40 rounded-[1.5rem] relative overflow-hidden flex justify-center items-center"
     >
@@ -30,7 +32,8 @@ export default function CardItem({ image, title, data, urlTo }) {
             e.stopPropagation();
 
             setShowArrow(false);
-            nav(`/${urlTo}`, { state: { image, title, data } });
+            urlTo !== "bloodConditions" &&
+              nav(`/${urlTo}`, { state: { image, title, data } });
           }}
           sx={{
             display: "flex",

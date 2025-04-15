@@ -1,4 +1,5 @@
 {
+  "AppName": "Vivexa Health Care App",
   "Auth": {
     "Login": "Login",
     "SignUp": "Sign up",
@@ -17,7 +18,7 @@
     "Menu": "Menu"
   },
   "Labels": {
-    "EmailOrMobile": "Email",
+    "EmailOrPhone": "Email",
     "Password": "Password",
     "FirstName": "First name",
     "LastName": "Last name",
@@ -32,10 +33,20 @@
     "Glucose": "Glucose (mg/dl)",
     "Weight": "Weight (kg)",
     "Cholestrol": "Cholestrol (mg/dl)",
-    "Bmi": "Bmi"
+    "Bmi": "Bmi",
+    "EnterUserNameAndEmail": "Please enter username and email",
+    "Submit": "Submit",
+    "Example": "Example: {{example}}",
+    "Height": "Height (cm)",
+    "RegisterForm": "Registration form",
+    "AgreeWith": "Agree with",
+    "CreateAccount": "Create account"
   },
   "Profile": {
     "Welcome": "Good morning",
+    "Welcome2": "Good afternoon",
+    "Welcome3": "Good evening",
+    "Welcome4": "Good night",
     "Condition": "Your Condition",
     "AccountDetails": "Account details",
     "Permissions": "Permissions",
@@ -52,9 +63,36 @@
     "LogOut": "Log Out",
     "FirstName": "First name",
     "LastName": "Last name",
+    "FatherName": "Father name",
     "Education": "Education",
     "Terms": "Terms & conditions",
-    "Privacy": "Privacy & policies"
+    "Privacy": "Privacy & policies",
+    "EditProfile": "Edit profile",
+    "Phone": "Phone",
+    "Male": "Male",
+    "Female": "Female",
+    "Others": "Others",
+    "MaritalStatus": "Marital Status",
+    "Single": "Single",
+    "Married": "Married",
+    "Widowed": "Widowed",
+    "Divorced": "Divorced",
+    "City": "City",
+    "Country": "Country",
+    "State": "State",
+    "ZipCode": "Zip code",
+    "Address": "Address",
+    "EmploymentStatus": "Employment status",
+    "Govermental": "Govermental",
+    "Both": "Both",
+    "SelfEmployed": "Self employed",
+    "UnEmployed": "Unemployed",
+    "Illiterate": "Illiterate",
+    "Diploma": "Diploma",
+    "Associate": "Associate",
+    "Bachelor": "Bachelor",
+    "HighSchool": "Hight school",
+    "PhD": "PHD"
   },
   "Home": {
     "CheckUp": "Checkup",
@@ -64,24 +102,43 @@
     "WrongPassword": "Password is wrong!",
     "EmailInvalid": "Email is invalid!",
     "UsernameNotAvailable": "Username not available",
-    "RequiredField": "{{fieldName}} is Required"
+    "RequiredField": "{{fieldName}} is Required",
+    "LoginFailed": "Username or password is Wrong!",
+    "TermsNotAgree": "You are not Allowed Terms & Conditions"
   },
   "Health": {
-    "Blood": " Blood pressure",
-    "Oxygen": " Oxygen pressure",
-    "Glucose": " Blood glucose",
-    "HeartRate": " Heart rate",
+    "Health": "Health",
+    "Blood": " Blood Pressure",
+    "Oxygen": " Oxygen Saturation",
+    "Glucose": " Blood Glucose",
+    "HeartRate": " Heart Rate",
     "Heart": "Heart",
     "Weight": " Weight",
     "Bpm": "Bpm",
     "Lung": "Lung",
     "Pancreas": "Pancreas",
-    "BloodSugar": "Blood sugar",
+    "BloodSugar": "Blood Sugar",
     "Bmi": "Bmi",
     "Cholestrol": "Cholestrol",
-    "DrugHistory": "Drug History",
+    "DrugHistory": "Smoking History",
     "Chd": "Predicts the risk of CHD",
-    "Diseases": "Diseases History"
+    "Diseases": "Diseases History",
+    "AreYouAllergic": "Are you allergic to any medicine?",
+    "AllergicType": "Allergic Medicine Type",
+    "MedicineHistory": "Medicine Use History",
+    "UsedMedicine": "Used Medicine",
+    "DrugUsedHistory": "Are Smoking?",
+    "DrugType": "Drug Type",
+    "UsePeriod": "Use Period",
+    "DailyConsumption": "Number of smoking per day",
+    "DateDeparture": "Date of Departure",
+    "Type1Diabetes": "Type 1 Diabetes",
+    "Type2Diabetes": "Type 2 Diabetes",
+    "Hypertension": "Hypertension (HTN)",
+    "HadYouStroke": "Had you stroke?",
+    "ChronicConditionForm": "Chronic Condition Form",
+    "DiagnosisDate": "Diagnosis Date",
+    "Height": "Height"
   },
   "General": {
     "SupportTitle": "Need assistance or have a question about our program? Our dedicated team is here to help.",
@@ -90,11 +147,14 @@
     "SupportEmail": "send us an email at {{email}}",
     "AboutUsDescription": "vivexa Health Monitoring Platform is a pioneering startup that leverages artificial intelligence and innovative technology to enhance the quality and accessibility of healthcare services. This platform utilizes AI to analyze patient medical records, provide personalized and early diagnoses, and improve overall health outcomes. The startup enables real-time patient health monitoring through smart devices and employs cloud-based services to increase its efficiency and effectiveness. It integrates data and analytics to support informed decision-making. Overall, Balin Virtual Healthcare Platform is a powerful solution that empowers both patients and healthcare providers to shift their focus from treatment to prevention, ultimately reducing healthcare costs.",
     "TermsAndConditions": "Vivexa is a smart self-care solution designed for individuals who use self-monitoring devices and companion apps to track their health data.Using the Vivexa app implies your acceptance of remote monitoring; however, it is not a substitute for in-person medical consultations.You are solely responsible for the accuracy and reliability of the information you provide to the app. Vivexa accepts no liability for any errors resulting from inaccurate or misleading data.Please refrain from uploading any illegal, offensive, or rights-infringing content.",
-    "PrivacyDescriptions": "Vivexa places great importance on user privacy and protects all your personal and medical information using high security standards. The collected data is used solely for the purpose of delivering remote healthcare and medical services, and will never be shared with any third party or organization without your consent. By using this application, you agree to these policies."
+    "PrivacyDescriptions": "Vivexa places great importance on user privacy and protects all your personal and medical information using high security standards. The collected data is used solely for the purpose of delivering remote healthcare and medical services, and will never be shared with any third party or organization without your consent. By using this application, you agree to these policies.",
+    "HowAreYou": "How are you feeling today?",
+    "RecordConditions": "Record your conditions"
   },
   "ToastMessage": {
     "SuccessRegister": "Registration successfully",
     "SuccessLogin": "Login successfully",
-    "SuccessChangePassword": "Your password changed successfully"
+    "SuccessChangePassword": "Your password changed successfully",
+    "SuccessSaved": "Successfuly saved"
   }
 }

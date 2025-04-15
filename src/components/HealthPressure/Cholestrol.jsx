@@ -13,7 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import dayjs, { Dayjs } from "dayjs";
 
-export default function Cholestrol() {
+export default function Cholestrol({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -23,11 +23,15 @@ export default function Cholestrol() {
   });
   const [createCholestrol] = useCreateCholestrolMutation();
   const sendData = () => {
+    setOpen(false);
     createCholestrol({
       ...data,
       measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
     }).then(
-      (res) => res.data?.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 ||
+        (res.data.status === 200 &&
+          toast.success(t("ToastMessage.SuccessSaved")))
     );
   };
 

@@ -15,7 +15,7 @@ import { toast } from "react-toastify";
 import { useCreateWeightMutation } from "./endpoints";
 import moment from "moment";
 
-export default function WeightRecord() {
+export default function WeightRecord(setOpen) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -25,13 +25,16 @@ export default function WeightRecord() {
   });
   const [createWeight] = useCreateWeightMutation();
   const sendData = () => {
+    setOpen(false);
     createWeight([
       {
         ...data,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
-      (res) => res.data.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 ||
+        (res.data.status === 200 && toast.success("Successfuly saved"))
     );
   };
   return (

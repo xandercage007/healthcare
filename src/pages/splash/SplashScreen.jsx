@@ -35,7 +35,7 @@ export default function SplashScreen() {
           color: "var(--color-white)",
         }}
       >
-        Health Care App
+        {t("AppName")}
       </Typography>
 
       {/* <motion.div 

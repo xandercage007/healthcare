@@ -17,7 +17,7 @@ export default function Conditions() {
   return (
     <div className="px-3 flex flex-col justify-center gap-2">
       <ConditionItem image={image} title={title} data={[]} />
-      <Typography textAlign={"center"}>Your Conditions</Typography>
+      <Typography textAlign={"center"}>{t("Profile.Condition")}</Typography>
       <ConditionsCard
         data={data.bloodPressure}
         title={t("Health.Blood")}
@@ -27,6 +27,7 @@ export default function Conditions() {
         data={data.bloodOxygen}
         title={t("Health.Oxygen")}
         icon={<BloodtypeOutlined />}
+        chart={"oxygen"}
       />
       <ConditionsCard
         data={data.bloodSugar}

@@ -6,11 +6,15 @@ import { Scale } from "@mui/icons-material";
 import moment from "moment";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import { useCreateBmiMutation, useCreateWeightMutation } from "./endpoints";
+import {
+  useCreateBmiMutation,
+  useCreateHeightMutation,
+  useCreateWeightMutation,
+} from "./endpoints";
 import { useTranslation } from "react-i18next";
 import dayjs, { Dayjs } from "dayjs";
 
-export default function Bmi() {
+export default function Height(setOpen) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -19,8 +23,10 @@ export default function Bmi() {
     value: 0,
   });
   const [createBmi] = useCreateBmiMutation();
+  const [createHight] = useCreateHeightMutation();
   const sendData = () => {
-    createBmi([
+    setOpen(false);
+    createHight([
       {
         ...data,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
@@ -74,7 +80,7 @@ export default function Bmi() {
               },
             }}
             fullWidth
-            label={t("Labels.Bmi")}
+            label={t("Labels.Height")}
           />
         </ListItem>
         <ListItem>

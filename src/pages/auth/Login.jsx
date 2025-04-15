@@ -26,6 +26,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Close, PasswordOutlined } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import Otp from "../../components/Otp/Otp";
+import logo from "../../assets/images/logo.png";
 export default function Login() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -35,7 +36,7 @@ export default function Login() {
   const [forgotPassword] = useForgotPasswordMutation();
   const [checkToken] = useCheckTokenMutation();
   const [resetPassword] = useResetPasswordMutation();
-  const { username } = useSelector((state) => state.auth);
+  const { username, email_or_phone } = useSelector((state) => state.auth);
   const nav = useNavigate();
   const schema = yup
     .object({
@@ -64,17 +65,21 @@ export default function Login() {
 
   const loginHandler = async (data) => {
     dispatch(setLoginInfoAction(data));
-    login({ username: data.username, password: data.password }).then((res) => {
-      if (res.data.status === 200) {
-        localStorage.setItem("token", res.data.data.access);
-        localStorage.setItem("refresh", res.data.data.refresh);
-        dispatch(isAuthAction(true));
-        nav("/");
-      } else {
-        dispatch(isAuthAction(false));
-        toast.error("Username or password is wrong");
-      }
-    });
+    login({ username: data.username, password: data.password })
+      .then((res) => {
+        if (res.data.status === 200) {
+          localStorage.setItem("token", res.data.data.access);
+          localStorage.setItem("refresh", res.data.data.refresh);
+          dispatch(isAuthAction(true));
+          nav("/");
+        } else {
+          dispatch(isAuthAction(false));
+          toast.error(t("Errors.LoginFailed"));
+        }
+      })
+      .catch((res) => {
+        toast.error(t("Errors.LoginFailed"));
+      });
   };
   useEffect(() => {
     if (isAuth) {
@@ -82,7 +87,6 @@ export default function Login() {
     }
   }, []);
   const handleForgotPassword = (data) => {
-    dispatch(setLoginInfoAction(data));
     setOpenForgot(true);
     forgotPassword({ username }).then((res) => {
       if (res.data.status === 200) {
@@ -116,15 +120,38 @@ export default function Login() {
             <Close />
           </IconButton>
         </DialogActions>
-        <DialogTitle fontSize={"1rem"}>Please enter username</DialogTitle>
-        <DialogContent>
+        <DialogTitle fontSize={"1rem"}>
+          {t("Labels.EnterUserNameAndEmail")}
+        </DialogTitle>
+        <DialogContent className="flex flex-col items-center justify-center gap-5">
           <TextField
+            fullWidth
             sx={{ mt: 2 }}
             onChange={(e) =>
-              dispatch(setLoginInfoAction({ username: e.target.value }))
+              dispatch(
+                setLoginInfoAction({
+                  username: e.target.value,
+                  password: "",
+                  email_or_phone,
+                })
+              )
             }
             value={username}
             label={t("Labels.UserName")}
+          />
+          <TextField
+            fullWidth
+            onChange={(e) =>
+              dispatch(
+                setLoginInfoAction({
+                  username,
+                  password: "",
+                  email_or_phone: e.target.value,
+                })
+              )
+            }
+            value={email_or_phone}
+            label={t("Labels.EmailOrPhone")}
           />
         </DialogContent>
         <DialogActions>
@@ -139,13 +166,17 @@ export default function Login() {
           </Button>
         </DialogActions>
       </Dialog>
-      <Typography
-        fontSize={"3rem"}
-        color="var(--color-white)"
-        sx={{ justifySelf: "flex-start" }}
-      >
-        {t("Auth.Login")}
-      </Typography>
+      <Box className="flex justify-between items-center gap-2">
+        <Typography
+          fontSize={"3rem"}
+          color="var(--color-white)"
+          sx={{ justifySelf: "flex-start" }}
+        >
+          {t("Auth.Login")}
+        </Typography>
+        <img src={logo} width={104} height={104} style={{ zIndex: 99999 }} />
+      </Box>
+
       <div className="absolute -right-28 -top-48 bg-[#00cec9] w-80 h-80 rounded-full shadow-xl" />
       <div className="absolute -right-[15%] -bottom-[65%] bg-[#00b894] w-[600px] h-[600px] rounded-full shadow-[0px_0px_25px_rgba(0,0,0,0.2)]" />
       <TextField

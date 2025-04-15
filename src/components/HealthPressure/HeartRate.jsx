@@ -14,7 +14,7 @@ import { useCreateHeartRateMutation } from "./endpoints";
 import moment from "moment";
 import { toast } from "react-toastify";
 
-export default function HeartRate() {
+export default function HeartRate(setOpen) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -24,13 +24,15 @@ export default function HeartRate() {
   });
   const [createHeartRate] = useCreateHeartRateMutation();
   const sendData = () => {
+    setOpen(false);
     createHeartRate([
       {
         ...data,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
-      (res) => res.data.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
     );
   };
   return (

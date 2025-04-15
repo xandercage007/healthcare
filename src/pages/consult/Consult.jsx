@@ -19,6 +19,7 @@ import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
 import Markdown from "react-markdown";
 import MarkdownTypewriter from "../../components/MarkDownTypeWriter/MarkDownTypeWriter";
+import { t } from "i18next";
 export default function Consult() {
   const [createChat, { isLoading }] = useCreateChatMutation();
   const nav = useNavigate();
@@ -92,7 +93,7 @@ export default function Consult() {
           variant="h6"
           className="flex justify-center gap-2 items-center"
         >
-          Ai Consult
+          {t("Home.Consult")}
         </Typography>
       </Box>
 
@@ -101,6 +102,7 @@ export default function Consult() {
           flex: 1,
           height: 400,
           overflowY: "auto",
+          overflowX: "hidden",
           backgroundColor: "var(--bg-white)",
           p: 2,
           display: "flex",

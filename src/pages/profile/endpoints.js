@@ -36,6 +36,18 @@ const profileEndpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    updateProfile: builder.mutation({
+      query({ ...body }) {
+        return {
+          url: "/accounts/api/profile/",
+          method: "PUT",
+          data: body,
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
   }),
 });
 
@@ -43,4 +55,5 @@ export const {
   useGetUserInfoQuery,
   useGetUserInfoFetchMutation,
   useChangePasswordMutation,
+  useUpdateProfileMutation,
 } = profileEndpoints;

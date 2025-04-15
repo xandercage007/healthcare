@@ -17,33 +17,38 @@ export default function HeartConditions() {
   return (
     <div className="px-3 pt-16 flex flex-col justify-center gap-2">
       <ConditionItem image={image} title={title} data={[]} />
-      <Typography textAlign={"center"}>Your Conditions</Typography>
+      <Typography textAlign={"center"}>{t("Profile.Condition")}</Typography>
       <ConditionsCard
         data={data.bloodPressure}
         title={t("Health.Blood")}
         icon={<BloodtypeOutlined />}
+        chart="blood"
       />
       <ConditionsCard
         data={data.bloodOxygen}
         title={t("Health.Oxygen")}
         icon={<BloodtypeOutlined />}
+        chart="oxygen"
       />
       <ConditionsCard
         data={data.bloodSugar}
         title={t("Health.Glucose")}
         icon={<BloodtypeOutlined />}
+        chart="glucose"
       />
       <ConditionsCard
         data={data.heartRate}
         title={t("Health.HeartRate")}
         icon={<BloodtypeOutlined />}
+        chart="heart"
       />
-      {/* <ConditionsCard
+      <ConditionsCard
         data={data.cholestrol}
         title={t("Health.Cholestrol")}
         icon={<BloodtypeOutlined />}
+        chart="cholestrol"
       />
-      <ConditionsCard
+      {/* <ConditionsCard
         data={data.bmi}
         title={t("Health.Bmi")}
         icon={<BloodtypeOutlined />}
@@ -52,7 +57,7 @@ export default function HeartConditions() {
         data={data.weight}
         title={t("Health.Weight")}
         icon={<BloodtypeOutlined />}
-      /> */}
+      />  */}
     </div>
   );
 }

@@ -17,21 +17,34 @@ import moment from "moment";
 import React, { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import BloodPresChart from "../Charts/BloodPresChart";
+import OxygenPresChart from "../Charts/OxygenPresChart";
+import BloodGlucoseChart from "../Charts/BloodGlucoseChart";
+import HeartRateChart from "../Charts/HeartRateChart";
+import CholestrolChart from "../Charts/CholestrolChart";
 
-export default function ConditionsCard({ data = [], title = "", icon }) {
+export default function ConditionsCard({
+  data = [],
+  title = "",
+  icon,
+  chart = "",
+}) {
   const params = useLocation();
   const [open, setOpen] = useState(false);
 
   return (
     <Box className="w-full flex justify-between items-center relative h-16 bg-[var(--bg-gray)] rounded-[20px] ">
-      <Dialog open={open}>
-        <DialogActions>
+      <Dialog open={open} className="[&>div>div]:!w-full [&>div>div]:!m-1">
+        <DialogActions sx={{ width: "100% !important" }}>
           <IconButton onClick={(e) => setOpen(false)}>
             <Close />
           </IconButton>
         </DialogActions>
         <DialogContent>
-          <BloodPresChart data={data} />
+          {chart === "blood" && <BloodPresChart data={data} />}
+          {chart === "oxygen" && <OxygenPresChart data={data} />}
+          {chart === "glucose" && <BloodGlucoseChart data={data} />}
+          {chart === "heart" && <HeartRateChart data={data} />}
+          {chart === "cholestrol" && <CholestrolChart data={data} />}
         </DialogContent>
       </Dialog>
       <Box
@@ -56,11 +69,12 @@ export default function ConditionsCard({ data = [], title = "", icon }) {
         </Button>
         <Box className="flex justify-start items-center flex-row gap-1">
           <Typography fontSize={".8rem"}>{title}</Typography>
-          <Typography color="vat(--text-primary)">
+          <Typography color="var(--text-primary)">
             {data[0]?.systolic ? data[0]?.systolic : data[0]?.value}
           </Typography>
-          <Typography color="var(--primary-color)">
-            {data[0]?.diatolic ? data[0]?.diatolic : ""}
+
+          <Typography color="var(--text-primary)">
+            {data[0]?.diastolic ? "/ " + data[0]?.diastolic : ""}
           </Typography>
         </Box>
       </Box>

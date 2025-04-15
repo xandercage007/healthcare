@@ -15,7 +15,7 @@ import moment from "moment";
 import "react-time-picker/dist/TimePicker.css";
 import { useCreateBloodPressureMutation } from "./endpoints";
 import { toast } from "react-toastify";
-export default function BloodPressure() {
+export default function BloodPressure({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -27,6 +27,7 @@ export default function BloodPressure() {
   });
   const [createBloodPressure] = useCreateBloodPressureMutation();
   const sendData = () => {
+    setOpen(false);
     createBloodPressure([
       {
         ...data,
@@ -36,7 +37,10 @@ export default function BloodPressure() {
           moment(data.date.toISOString()).format("HH:mm:ss"),
       },
     ]).then(
-      (res) => res.data.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 ||
+        (res.data.status === 200 &&
+          toast.success(t("ToastMessage.SuccessSaved")))
     );
   };
 
@@ -117,7 +121,7 @@ export default function BloodPressure() {
             }}
             fullWidth
             label={t("Labels.Pressure", { pressureType: "SYS" })}
-            helperText={"Example:120"}
+            helperText={t("Labels.Example", { example: "80" })}
           />
         </ListItem>
         <ListItem className="flex flex-col gap-1 !items-start">
@@ -136,7 +140,7 @@ export default function BloodPressure() {
             }}
             fullWidth
             label={t("Labels.Pressure", { pressureType: "DIA" })}
-            helperText={"Example:120"}
+            helperText={t("Labels.Example", { example: "120" })}
           />
         </ListItem>
         <ListItem>

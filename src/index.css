@@ -256,3 +256,6 @@ a:link {
   z-index: 9999 !important;
   pointer-events: all !important;
 }
+.MuiMenu-root{
+  z-index: 999999 !important;
+}

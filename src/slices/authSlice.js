@@ -15,11 +15,17 @@ const initialState = {
     last_name: "",
     zip_code: "",
     address: "",
-    contracting_party_center_id: 0,
+    contracting_party_center_id: 1,
     education: "",
     get_full_name: "",
     email: "",
     username: "",
+    father_name: "",
+    country: "",
+    city: "",
+    state: "",
+    marital_status: "",
+    Employment_statue: "",
   },
 };
 
@@ -30,6 +36,7 @@ export const authSlice = createSlice({
     setLoginInfoAction: (state, action) => {
       state.username = action.payload.username;
       state.password = action.payload.password;
+      state.email_or_phone = action.payload.email_or_phone;
     },
     setSignUpInfoAction: (state, { payload }) => {
       state.email_or_phone = payload.email_or_phone;

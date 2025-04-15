@@ -48,6 +48,7 @@ export default function Otp({
         }).then((res) => {
           if (res.data.status === 200) {
             toast.success("Your password is changed");
+            setOpen(false);
           }
         })
       : verifyOtp({ code, username, email_or_phone, token_type })
@@ -100,6 +101,7 @@ export default function Otp({
         />
         {resetPassword && (
           <TextField
+            fullWidth
             name="new_password"
             type="password"
             label={"New password"}

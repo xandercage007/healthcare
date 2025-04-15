@@ -1,6 +1,8 @@
 import {
   AccountCircle,
   AccountCircleOutlined,
+  Close,
+  Edit,
   Info,
   Key,
   LogoutOutlined,
@@ -18,7 +20,11 @@ import {
   Avatar,
   Box,
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
   Divider,
+  IconButton,
   List,
   ListItem,
   Typography,
@@ -37,10 +43,12 @@ import AboutUs from "../../components/ProfileItems/AboutUs";
 import PrivacyAndPolicies from "../../components/ProfileItems/PrivacyAndPolicies";
 import ChangePassword from "../../components/ProfileItems/ChangePassword";
 import ChdRecord from "../../components/HealthPressure/ChdRecord";
+import ProfileForm from "../../components/Profile/ProfileForm";
 
 export default function Profile() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [getUser] = useGetUserInfoFetchMutation();
   const dispatch = useDispatch();
@@ -77,11 +85,11 @@ export default function Profile() {
       color: "rgb(0, 210, 211)",
     },
   ];
-  useEffect(() => {
-    getUser().then((res) => {
-      dispatch(setProfileInfoAction(res.data.data));
-    });
-  }, []);
+  // useEffect(() => {
+  //   getUser().then((res) => {
+  //     dispatch(setProfileInfoAction(res.data.data));
+  //   });
+  // }, []);
   const handleOpen = (item) => {
     setSelectedItem(item);
     if (
@@ -97,6 +105,16 @@ export default function Profile() {
   };
   return (
     <div className="pb-2">
+      <Dialog open={openEdit} className="[&>div>div]:w-full [&>div>div]:m-1">
+        <DialogActions>
+          <IconButton onClick={(e) => setOpenEdit(false)}>
+            <Close />
+          </IconButton>
+        </DialogActions>
+        <DialogContent>
+          <ProfileForm />
+        </DialogContent>
+      </Dialog>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom">
           <h2 className="text-xl font-bold">{selectedItem?.title}</h2>
@@ -142,10 +160,20 @@ export default function Profile() {
             ></Avatar>
           </Box>
         </Box>
-        <Box pt={0}>
+        <Box
+          pt={0}
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <Typography fontSize={"1.5rem"} textAlign={"center"}>
             {profile.first_name + " " + profile.last_name}
           </Typography>
+          <IconButton onClick={(e) => setOpenEdit(true)}>
+            <Edit />
+          </IconButton>
         </Box>
         <Box
           sx={{

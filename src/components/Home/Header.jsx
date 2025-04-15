@@ -33,6 +33,7 @@ export default function Header() {
   const { t } = useTranslation();
   const [openCheckUp, setCheckUp] = useState(false);
   const [randomPercent, setRandomPercent] = useState(10);
+  const [welcome, setWelcome] = useState("");
   const { profile } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const nav = useNavigate();
@@ -46,6 +47,25 @@ export default function Header() {
     if (randomPercent > 11) return "#F58B19";
     if (randomPercent < 11) return "#00FF00";
   };
+  const welcomeMessage = () => {
+    const now = new Date().getHours();
+
+    if (now <= 12 && now >= 0) {
+      setWelcome(t("Profile.Welcome"));
+    }
+    if (now >= 13 && now <= 16) {
+      setWelcome(t("Profile.Welcome2"));
+    }
+    if (now >= 16 && now <= 20) {
+      setWelcome(t("Profile.Welcome3"));
+    }
+    if (now >= 20 && now <= 0) {
+      setWelcome(t("Profile.Welcome4"));
+    }
+  };
+  useEffect(() => {
+    welcomeMessage();
+  }, []);
   return (
     <div className="bg-[var(--bg-gray)] w-full h-72 rounded-b-[3rem] py-4 px-3 flex justify-between flex-col">
       <Dialog open={openCheckUp}>
@@ -112,16 +132,13 @@ export default function Header() {
           }}
         >
           <Avatar
+            onClick={(e) => nav("/profile")}
             sx={{
               border: "2px solid white",
             }}
           />
           <Typography>
-            {t("Profile.Welcome") +
-              " " +
-              profile.first_name +
-              " " +
-              profile.last_name}
+            {welcome + " " + profile.first_name + " " + profile.last_name}
           </Typography>
         </Box>
         <Box
@@ -142,7 +159,7 @@ export default function Header() {
         </Box>
       </Box>
       <Box>
-        <Typography fontSize={"2rem"}>How are you feeling today</Typography>
+        <Typography fontSize={"2rem"}>{t("General.HowAreYou")}</Typography>
       </Box>
       <Box
         sx={{

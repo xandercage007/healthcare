@@ -29,7 +29,7 @@ export default function LungConditions() {
   return (
     <div className="px-3 pt-16 flex flex-col justify-center gap-2">
       <ConditionItem image={image} title={title} />
-      <Typography textAlign={"center"}>Your Conditions</Typography>
+      <Typography textAlign={"center"}>{t("Profile.Condition")}</Typography>
       <Paper
         sx={{
           py: 3,
@@ -70,23 +70,23 @@ export default function LungConditions() {
           <Chip label="Drug Use History" variant="outlined" />
         </Divider>
         <InfoRow
-          label="Has Drug History"
+          label={t("Health.DrugUsedHistory")}
           value={data?.drugHistory?.is_drug_history ? "Yes" : "No"}
         />
         {data?.drugHistory?.is_drug_history &&
           (data?.drugHistory?.drug_use_history || []).map((drug, i) => (
             <Box key={i} mt={1}>
               <Typography variant="subtitle2">Drug {i + 1}</Typography>
-              <InfoRow label="Type" value={drug?.drug_type} />
-              <InfoRow label="Period" value={drug?.use_period} />
+              {/* <InfoRow label="Type" value={drug?.drug_type} />
+              <InfoRow label="Period" value={drug?.use_period} /> */}
               <InfoRow
-                label="Daily Consumption"
+                label={t("Health.DailyConsumption")}
                 value={drug?.daily_consumption}
               />
-              <InfoRow
+              {/* <InfoRow
                 label="Date of Departure"
                 value={drug?.date_of_departure}
-              />
+              /> */}
             </Box>
           ))}
 
@@ -104,13 +104,13 @@ export default function LungConditions() {
           />
         )} */}
 
-        <Divider textAlign="left" sx={{ my: 2 }}>
+        {/* <Divider textAlign="left" sx={{ my: 2 }}>
           <Chip label="Diabetes" variant="outlined" />
         </Divider>
         <InfoRow
           label="Medicine for Diabetes"
           value={data?.drugHistory?.medicine_for_diabetes}
-        />
+        /> */}
       </Paper>
     </div>
   );

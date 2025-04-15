@@ -9,7 +9,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import Otp from "../../components/Otp/Otp";
 import { useDispatch } from "react-redux";
 import { setSignUpInfoAction } from "../../slices/authSlice";
-
+import logo from "../../assets/images/logo.png";
 export default function SignUp() {
   const { t } = useTranslation();
   const [openOtpModal, setOtpModal] = useState(false);
@@ -25,7 +25,7 @@ export default function SignUp() {
         .string()
         .email(t("Errors.EmailInvalid"))
         .required(
-          t("Errors.RequiredField", { fieldName: t("Labels.EmailOrMobile") })
+          t("Errors.RequiredField", { fieldName: t("Labels.EmailOrPhone") })
         ),
     })
     .required();
@@ -68,18 +68,22 @@ export default function SignUp() {
         gap: "1.5rem",
       }}
     >
-      <Typography
-        fontSize={"3rem"}
-        color="var(--color-white)"
-        sx={{ justifySelf: "flex-start" }}
-      >
-        {t("Auth.SignUp")}
-      </Typography>
+      <Box className="flex justify-between items-center gap-2">
+        <Typography
+          fontSize={"3rem"}
+          color="var(--color-white)"
+          sx={{ justifySelf: "flex-start" }}
+        >
+          {t("Auth.Login")}
+        </Typography>
+        <img src={logo} width={104} height={104} style={{ zIndex: 99999 }} />
+      </Box>
+
       <div className="absolute -right-28 -top-48 bg-[#00cec9] w-80 h-80 rounded-full" />
       <div className="absolute -right-[15%] -bottom-[65%] bg-[#00b894] w-[600px] h-[600px] rounded-full" />
       <TextField
         {...register("email_or_phone")}
-        label={t("Labels.EmailOrMobile")}
+        label={t("Labels.EmailOrPhone")}
         error={!!errors.email_or_phone}
         helperText={errors.email_or_phone?.message}
       />

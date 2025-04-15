@@ -17,7 +17,7 @@ import { toast } from "react-toastify";
 import moment from "moment";
 import { useCreateBloodSugarMutation } from "./endpoints";
 
-export default function BloodGlucose() {
+export default function BloodGlucose({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -28,13 +28,15 @@ export default function BloodGlucose() {
   });
   const [createBloodSugar] = useCreateBloodSugarMutation();
   const sendData = () => {
+    setOpen(false);
     createBloodSugar([
       {
         ...data,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
-      (res) => res.data.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
     );
   };
   return (
@@ -83,7 +85,7 @@ export default function BloodGlucose() {
             }}
             fullWidth
             label={t("Labels.Glucose")}
-            helperText={"Example:80"}
+            helperText={t("Labels.Example", { example: "80" })}
           />
         </ListItem>
         <ListItem>

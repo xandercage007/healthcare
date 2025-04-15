@@ -28,10 +28,7 @@ export default function Routes() {
           path: "menu",
           element: layoutSelector.menu,
         },
-        {
-          path: "information",
-          element: layoutSelector.information,
-        },
+
         {
           path: "consult",
           element: layoutSelector.consult,
@@ -69,6 +66,10 @@ export default function Routes() {
     {
       path: "*",
       element: <>404 not founding</>,
+    },
+    {
+      path: "/information",
+      element: layoutSelector.information,
     },
   ]);
 }

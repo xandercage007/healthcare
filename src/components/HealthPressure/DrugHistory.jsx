@@ -12,11 +12,14 @@ import {
 } from "@mui/material";
 import { Add, Remove } from "@mui/icons-material";
 import { useCreateDrugHistoryMutation } from "./endpoints";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 const diabetesMedicineOptions = ["oral", "insulin", "both"];
 
-export default function DrugHistory() {
+export default function DrugHistory({ setOpen }) {
   const [createDrug] = useCreateDrugHistoryMutation();
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     is_medicine_allergic: false,
     medicine_allergic_types: [""],
@@ -50,15 +53,19 @@ export default function DrugHistory() {
     handleChange("drug_use_history", newDrugs);
   };
   const submitData = () => {
-    createDrug(form).then((res) => {
-      console.log(res);
-    });
+    setOpen(false);
+    createDrug(form).then(
+      (res) =>
+        res.data.status === 201 ||
+        (res.data.status === 200 &&
+          toast.success(t("ToastMessage.SuccessSaved")))
+    );
   };
 
   return (
     <Paper elevation={0} className="">
       <Box display="flex" flexDirection="column" gap={2}>
-        <FormControlLabel
+        {/* <FormControlLabel
           control={
             <Checkbox
               checked={form.is_medicine_allergic}
@@ -67,14 +74,14 @@ export default function DrugHistory() {
               }
             />
           }
-          label="Are you allergic to any medicine?"
+          label={t("Health.AreYouAllergic")}
         />
 
         {form.is_medicine_allergic &&
           form.medicine_allergic_types.map((type, index) => (
             <TextField
               key={`allergy-${index}`}
-              label="Allergic Medicine Type"
+              label={t("Health.AllergicType")}
               value={type}
               onChange={(e) =>
                 handleArrayChange(
@@ -86,18 +93,20 @@ export default function DrugHistory() {
             />
           ))}
 
-        <Typography variant="subtitle1">Medicine Use History</Typography>
+        <Typography variant="subtitle1">
+          {t("Health.MedicineHistory")}
+        </Typography> */}
 
-        {form.medicine_use_history.map((med, index) => (
+        {/* {form.medicine_use_history.map((med, index) => (
           <TextField
             key={`med-history-${index}`}
-            label="Used Medicine"
+            label={t("Health.UsedMedicine")}
             value={med}
             onChange={(e) =>
               handleArrayChange("medicine_use_history", index, e.target.value)
             }
           />
-        ))}
+        ))} */}
 
         <FormControlLabel
           control={
@@ -108,7 +117,7 @@ export default function DrugHistory() {
               }
             />
           }
-          label="Do you have any drug use history?"
+          label={t("Health.DrugUsedHistory")}
         />
 
         {form.is_drug_history &&
@@ -119,36 +128,37 @@ export default function DrugHistory() {
               flexDirection="column"
               gap={3}
             >
-              <TextField
-                label="Drug Type"
+              {/* <TextField
+                label={t("Health.DrugType")}
                 value={drug.drug_type}
                 onChange={(e) =>
                   handleDrugChange(index, "drug_type", e.target.value)
                 }
               />
               <TextField
-                label="Use Period"
+                label={t("Health.UsePeriod")}
                 value={drug.use_period}
                 onChange={(e) =>
                   handleDrugChange(index, "use_period", e.target.value)
                 }
-              />
+              /> */}
               <TextField
-                label="Daily Consumption"
+                type="number"
+                label={t("Health.DailyConsumption")}
                 value={drug.daily_consumption}
                 onChange={(e) =>
                   handleDrugChange(index, "daily_consumption", e.target.value)
                 }
               />
-              <TextField
-                label="Date of Departure"
+              {/* <TextField
+                label={t("Health.DateDeparture")}
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 value={drug.date_of_departure}
                 onChange={(e) =>
                   handleDrugChange(index, "date_of_departure", e.target.value)
                 }
-              />
+              /> */}
             </Box>
           ))}
 
@@ -162,9 +172,9 @@ export default function DrugHistory() {
             />
           }
           label="Do you have a history of using contraceptives?"
-        /> */}
+        />
 
-        {/* {form.is_contraceptives_history && (
+        {form.is_contraceptives_history && (
           <TextField
             type="number"
             label="Years of Contraceptive Use"
@@ -173,9 +183,9 @@ export default function DrugHistory() {
               handleChange("contraceptives_years", e.target.value)
             }
           />
-        )} */}
+        )}
 
-        {/* <TextField
+        <TextField
           select
           label="Medicine for Diabetes"
           value={form.medicine_for_diabetes}
@@ -195,7 +205,7 @@ export default function DrugHistory() {
           sx={{ backgroundColor: "var(--primary-color)" }}
           onClick={submitData}
         >
-          Submit
+          {t("Labels.Submit")}
         </Button>
       </Box>
     </Paper>

@@ -18,7 +18,7 @@ export default function Items({ data }) {
         }}
       >
         <Typography>{t("Profile.Condition")}</Typography>
-        <Typography>Health</Typography>
+        <Typography>{t("Health.Health")}</Typography>
       </Box>
       <Box
         sx={{
@@ -34,17 +34,18 @@ export default function Items({ data }) {
           data={data}
           urlTo="heartConditions"
         />
-        {/* <CardItem
-          image={blood}
-          title={t("Health.BloodSugar")}
-          data={data}
-          urlTo="bloodConditions"
-        /> */}
+
         <CardItem
           image={cancer}
           title={t("Health.Lung")}
           data={data}
           urlTo="lungConditions"
+        />
+        <CardItem
+          image={blood}
+          title={t("Health.BloodSugar")}
+          data={data}
+          urlTo="bloodConditions"
         />
         {/* <CardItem
           image={bowel}

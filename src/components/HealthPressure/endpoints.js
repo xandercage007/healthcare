@@ -122,6 +122,18 @@ const pressursEndpoints = baseApi.injectEndpoints({
         };
       },
     }),
+    createHeight: builder.mutation({
+      query(body) {
+        return {
+          url: "/checkups/api/health-metrics/height/",
+          method: "POST",
+          data: body,
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        };
+      },
+    }),
   }),
 });
 export const {
@@ -135,4 +147,5 @@ export const {
   useCreateDrugHistoryMutation,
   useCreateCHDMutation,
   useCreateDisasesMutation,
+  useCreateHeightMutation,
 } = pressursEndpoints;

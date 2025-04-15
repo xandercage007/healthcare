@@ -44,7 +44,7 @@ import BloodGlucose from "../../components/HealthPressure/BloodGlucose";
 import BloodOxygen from "../../components/HealthPressure/BloodOxygen";
 import HeartRate from "../../components/HealthPressure/HeartRate";
 import WeightRecord from "../../components/HealthPressure/WeightRecord";
-import Bmi from "../../components/HealthPressure/Bmi";
+import Height from "../../components/HealthPressure/Height";
 import Cholestrol from "../../components/HealthPressure/Cholestrol";
 import DrugHistory from "../../components/HealthPressure/DrugHistory";
 import ChdRecord from "../../components/HealthPressure/ChdRecord";
@@ -90,8 +90,8 @@ export default function Menu() {
       color: "#1289A7",
     },
     {
-      id: "bmi",
-      title: t("Health.Bmi"),
+      id: "height",
+      title: t("Health.Height"),
       icon: <MedicationLiquidOutlined />,
       color: "#1289A7",
     },
@@ -136,16 +136,28 @@ export default function Menu() {
         <SheetContent side="bottom">
           <h2 className="text-xl font-bold">{selectedItem?.title}</h2>
           <div className="w-full mt-2 text-gray-600 max-h-[500px] overflow-auto">
-            {selectedItem?.id === "blood" && <BloodPressure />}
-            {selectedItem?.id === "glucose" && <BloodGlucose />}
-            {selectedItem?.id === "oxygen" && <BloodOxygen />}
-            {selectedItem?.id === "heart" && <HeartRate />}
-            {selectedItem?.id === "weight" && <WeightRecord />}
-            {selectedItem?.id === "bmi" && <Bmi />}
-            {selectedItem?.id === "cholestrol" && <Cholestrol />}
-            {selectedItem?.id === "drughistory" && <DrugHistory />}
+            {selectedItem?.id === "blood" && (
+              <BloodPressure setOpen={setOpen} />
+            )}
+            {selectedItem?.id === "glucose" && (
+              <BloodGlucose setOpen={setOpen} />
+            )}
+            {selectedItem?.id === "oxygen" && <BloodOxygen setOpen={setOpen} />}
+            {selectedItem?.id === "heart" && <HeartRate setOpen={setOpen} />}
+            {selectedItem?.id === "weight" && (
+              <WeightRecord setOpen={setOpen} />
+            )}
+            {selectedItem?.id === "height" && <Height setOpen={setOpen} />}
+            {selectedItem?.id === "cholestrol" && (
+              <Cholestrol setOpen={setOpen} />
+            )}
+            {selectedItem?.id === "drughistory" && (
+              <DrugHistory setOpen={setOpen} />
+            )}
             {/* {selectedItem?.id === "chd" && <ChdRecord />} */}
-            {selectedItem?.id === "diseases" && <DiseasesRecord />}
+            {selectedItem?.id === "diseases" && (
+              <DiseasesRecord setOpen={setOpen} />
+            )}
           </div>
         </SheetContent>
       </Sheet>
@@ -156,7 +168,7 @@ export default function Menu() {
             textAlign={"center"}
             color="var(--color-white)"
           >
-            Record your conditions
+            {t("General.RecordConditions")}
           </Typography>
         </Box>
         <Box

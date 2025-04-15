@@ -6,6 +6,8 @@ import {
 } from "../../slices/reduxTypedHooks.ts";
 import Lottie from "react-lottie";
 import animationData from "../../assets/loadingAnimation.json";
+import logo from "../../assets/images/logo.png";
+import { motion } from "framer-motion";
 
 const defaultOptions = {
   loop: true,
@@ -28,7 +30,16 @@ const Loading = () => {
         dispatch(backDropAction(false));
       }}
     >
-      <Lottie options={defaultOptions} height={104} width={104} />
+      {/* <Lottie options={defaultOptions} height={104} width={104} />
+       */}
+      <motion.img
+        initial={{ filter: "grayscale(1)" }}
+        animate={{ filter: "grayscale(0)" }}
+        transition={{ duration: 2 }}
+        src={logo}
+        width={104}
+        height={104}
+      />
     </Backdrop>
   );
 };

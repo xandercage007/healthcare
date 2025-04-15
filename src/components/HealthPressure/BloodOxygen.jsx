@@ -18,7 +18,7 @@ import moment from "moment";
 import { toast } from "react-toastify";
 import { useCreateBloodOxygenMutation } from "./endpoints";
 
-export default function BloodOxygen() {
+export default function BloodOxygen({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",
@@ -28,13 +28,15 @@ export default function BloodOxygen() {
   });
   const [createBloodOxygen] = useCreateBloodOxygenMutation();
   const sendData = () => {
+    setOpen(false);
     createBloodOxygen([
       {
         ...data,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
-      (res) => res.data.status === 201 && toast.success("Successfuly saved")
+      (res) =>
+        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
     );
   };
   return (
@@ -83,7 +85,7 @@ export default function BloodOxygen() {
             }}
             fullWidth
             label={t("Labels.Oxygen")}
-            helperText={"Example:56"}
+            helperText={t("Labels.Example", { example: "60" })}
           />
         </ListItem>
         <ListItem>
