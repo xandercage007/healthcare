@@ -33,7 +33,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ProfileItem from "../../components/Profile/ProfileItem";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
-import { useGetUserInfoFetchMutation, useGetUserInfoQuery } from "./endpoints";
+import { useGetUserInfoMutation } from "./endpoints";
 import { logOutAction, setProfileInfoAction } from "../../slices/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment/moment";
@@ -50,7 +50,7 @@ export default function Profile() {
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
-  const [getUser] = useGetUserInfoFetchMutation();
+  const [getUserInfo] = useGetUserInfoMutation();
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state.auth);
   const profileItmes = [
@@ -85,11 +85,11 @@ export default function Profile() {
       color: "rgb(0, 210, 211)",
     },
   ];
-  // useEffect(() => {
-  //   getUser().then((res) => {
-  //     dispatch(setProfileInfoAction(res.data.data));
-  //   });
-  // }, []);
+  useEffect(() => {
+    getUserInfo().then((res) => {
+      dispatch(setProfileInfoAction(res.data.data));
+    });
+  }, []);
   const handleOpen = (item) => {
     setSelectedItem(item);
     if (

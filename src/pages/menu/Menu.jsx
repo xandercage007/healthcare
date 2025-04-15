@@ -131,7 +131,7 @@ export default function Menu() {
     setOpen(true);
   };
   return (
-    <div className="pb-2">
+    <div className="pb-2 w-full">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom">
           <h2 className="text-xl font-bold">{selectedItem?.title}</h2>

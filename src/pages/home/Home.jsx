@@ -9,6 +9,7 @@ import {
   useGetBloodPressureMutation,
   useGetBloodSugarMutation,
   useGetBmiMutation,
+  useGetCheckUpMutation,
   useGetCholestrolMutation,
   useGetDrugHistoryMutation,
   useGetHeartRateMutation,
@@ -25,6 +26,7 @@ export default function Home() {
   const [getBmi] = useGetBmiMutation();
   const [getWeight] = useGetWeightMutation();
   const [getDrugHistory] = useGetDrugHistoryMutation();
+  const [getCheckUp] = useGetCheckUpMutation();
   const [data, setData] = useState({
     bloodPressure: [],
     bloodSugar: [],
@@ -34,6 +36,7 @@ export default function Home() {
     weight: [],
     bmi: [],
     drugHistory: [],
+    CHD: {},
   });
   useEffect(() => {
     getBloodPressure().then((res) =>
@@ -60,6 +63,9 @@ export default function Home() {
     getDrugHistory().then((res) =>
       setData((prev) => ({ ...prev, drugHistory: res.data?.data }))
     );
+    getCheckUp().then((res) =>
+      setData((prev) => ({ ...prev, CHD: res.data?.data }))
+    );
   }, []);
   return (
     <Box
@@ -69,7 +75,7 @@ export default function Home() {
         backgroundColor: "var(--color-white)",
       }}
     >
-      <Header />
+      <Header data={data.CHD} />
       <Items data={data} />
     </Box>
   );

@@ -2,7 +2,7 @@ import { baseApi } from "../../slices/baseApi";
 
 const profileEndpoints = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getUserInfo: builder.query({
+    getUserInfo: builder.mutation({
       query() {
         return {
           url: "/accounts/api/user/",
@@ -52,8 +52,8 @@ const profileEndpoints = baseApi.injectEndpoints({
 });
 
 export const {
-  useGetUserInfoQuery,
   useGetUserInfoFetchMutation,
   useChangePasswordMutation,
   useUpdateProfileMutation,
+  useGetUserInfoMutation,
 } = profileEndpoints;

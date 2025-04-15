@@ -29,7 +29,10 @@ import { setNurseCall } from "../../slices/generalSlice";
 import { useNavigate } from "react-router-dom";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
 import GaugeComponent from "react-gauge-component";
-export default function Header() {
+import CHDGuageChart from "../Charts/CHDGuageChart";
+import CHDPiChart from "../Charts/CHDPiChart";
+import CHDBarChart from "../Charts/CHDBarChart";
+export default function Header({ data }) {
   const { t } = useTranslation();
   const [openCheckUp, setCheckUp] = useState(false);
   const [randomPercent, setRandomPercent] = useState(10);
@@ -43,9 +46,9 @@ export default function Header() {
     setCheckUp(true);
   };
   const getButtonColor = () => {
-    if (randomPercent > 20) return "#FF0000";
-    if (randomPercent > 11) return "#F58B19";
-    if (randomPercent < 11) return "#00FF00";
+    if (data?.cardiovascular_risk_percentage > 20) return "#FF0000";
+    if (data?.cardiovascular_risk_percentage > 11) return "#F58B19";
+    if (data?.cardiovascular_risk_percentage < 11) return "#00FF00";
   };
   const welcomeMessage = () => {
     const now = new Date().getHours();
@@ -65,54 +68,30 @@ export default function Header() {
   };
   useEffect(() => {
     welcomeMessage();
-  }, []);
+    console.log(data);
+  }, [data]);
   return (
     <div className="bg-[var(--bg-gray)] w-full h-72 rounded-b-[3rem] py-4 px-3 flex justify-between flex-col">
-      <Dialog open={openCheckUp}>
+      <Dialog
+        open={openCheckUp}
+        className="[&>div>div]:!w-full [&>div>div]:!m-1"
+      >
         <DialogActions>
           <IconButton onClick={(e) => setCheckUp(false)}>
             <CloseOutlined />
           </IconButton>
         </DialogActions>
-        <DialogContent>
-          <GaugeComponent
-            value={randomPercent}
-            type="radial"
-            style={{ margin: "10px" }}
-            pointer={{ elastic: true }}
-            labels={{
-              tickLabels: {
-                type: "inner",
-                ticks: [{ value: 10 }, { value: 20 }],
-              },
-            }}
-            arc={{
-              padding: 0.02,
-              width: 0.3,
-              subArcs: [
-                {
-                  limit: 10,
-                  color: "#5BE12C",
-                  showTick: false,
-                },
-                {
-                  limit: 11,
-                  color: "#F5CD19",
-                  showTick: false,
-                },
-                {
-                  limit: 20,
-                  color: "#F58B19",
-                  showTick: false,
-                },
-                {
-                  limit: 100,
-                  color: "#EA4228",
-                  showTick: false,
-                },
-              ],
-            }}
-          />
+        <DialogContent
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "10px",
+          }}
+        >
+          <CHDGuageChart value={data?.cardiovascular_risk_percentage} />
+          <CHDPiChart contributions={data} />
+          <CHDBarChart data={data} />
         </DialogContent>
       </Dialog>
       <Box

@@ -64,6 +64,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
           <>
             {pathname !== "/" && (
               <Box
+                className="max-w-md"
                 sx={{
                   width: "100%",
                   position: "fixed",
@@ -99,6 +100,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                   </Typography>
                 </Box>
                 <Box
+                  onClick={(e) => nav("/menu")}
                   sx={{
                     display: "flex",
                     justifyContent: "center",
@@ -128,7 +130,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
               false ? "opacity-80 visible" : "opacity-0 invisible"
             } transition-all duration-300`}
           ></div>
-          <div className={`w-full fixed bottom-0 z-50`}>
+          <div className={`w-full fixed bottom-0 max-w-md z-50`}>
             {/* {floatingButton && (
           <FloatingButton
             onClicked={() => dispatch(backDropFloatingAction(false))}

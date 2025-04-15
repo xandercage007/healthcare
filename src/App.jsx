@@ -17,7 +17,7 @@ function App() {
   const router = Routes();
 
   return (
-    <div dir={dir()}>
+    <div dir={dir()} className="max-w-md mr-auto ml-auto">
       <ThemeProvider theme={theme}>
         <RouterProvider router={router} />
         <ToastContainer
