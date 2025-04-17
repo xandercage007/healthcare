@@ -20,8 +20,8 @@ export default function Routes() {
           element: layoutSelector.profile,
         },
         {
-          path: "reports",
-          element: layoutSelector.reports,
+          path: "messages",
+          element: layoutSelector.messages,
         },
         { path: "conditions", element: layoutSelector.conditions },
         {

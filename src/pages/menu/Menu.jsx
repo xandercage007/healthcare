@@ -24,10 +24,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ProfileItem from "../../components/Profile/ProfileItem";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
-import {
-  useGetUserInfoFetchMutation,
-  useGetUserInfoQuery,
-} from "../profile/endpoints";
+import { useGetUserInfoFetchMutation } from "../profile/endpoints";
 import { logOutAction, setProfileInfoAction } from "../../slices/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment/moment";

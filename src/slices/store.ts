@@ -14,16 +14,19 @@ import generalSlice from "./generalSlice";
 const authMiddleware = (api) => (next) => (action) => {
   if (isRejectedWithValue(action)) {
     if (action.payload.status === 401) {
-    } else {
+    } else if (
       action.meta.arg.endpointName !== "getDrugHistory" &&
-        toast.error(
-          `${action.payload.status} | ${
-            ((Array.isArray(action.payload.data) ||
-              typeof action.payload.data === "object") &&
-              Object.values(action.payload.data)) ||
-            action.payload.data
-          }`
-        );
+      action.meta.arg.endpointName !== "getCheckUp" &&
+      action.meta.arg.endpointName !== "getUserInfoFetch"
+    ) {
+      toast.error(
+        `${action.payload.status} | ${
+          ((Array.isArray(action.payload.data) ||
+            typeof action.payload.data === "object") &&
+            Object.values(action.payload.data)) ||
+          action.payload.data
+        }`
+      );
     }
   }
   if (isAsyncThunkAction(action)) {

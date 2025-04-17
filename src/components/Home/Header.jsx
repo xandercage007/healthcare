@@ -52,6 +52,7 @@ export default function Header({ data }) {
   };
   const welcomeMessage = () => {
     const now = new Date().getHours();
+    console.log(now);
 
     if (now <= 12 && now >= 0) {
       setWelcome(t("Profile.Welcome"));
@@ -62,7 +63,7 @@ export default function Header({ data }) {
     if (now >= 16 && now <= 20) {
       setWelcome(t("Profile.Welcome3"));
     }
-    if (now >= 20 && now <= 0) {
+    if (now >= 20 && now <= 23) {
       setWelcome(t("Profile.Welcome4"));
     }
   };
@@ -107,7 +108,7 @@ export default function Header({ data }) {
             justifyContent: "center",
             alignItems: "center",
             gap: "10px",
-            maxWidth: "10rem",
+            maxWidth: "15rem",
           }}
         >
           <Avatar

@@ -31,6 +31,7 @@ function App() {
           draggable
           pauseOnHover
           theme="colored"
+          style={{ zIndex: 99999999 }}
           // icon={({ type }) => (type === "success" ? <Tick /> : "")}
         />
         <Loading />

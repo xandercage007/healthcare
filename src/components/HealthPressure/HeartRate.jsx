@@ -14,7 +14,7 @@ import { useCreateHeartRateMutation } from "./endpoints";
 import moment from "moment";
 import { toast } from "react-toastify";
 
-export default function HeartRate(setOpen) {
+export default function HeartRate({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",

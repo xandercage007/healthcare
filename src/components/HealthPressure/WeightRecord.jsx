@@ -15,7 +15,7 @@ import { toast } from "react-toastify";
 import { useCreateWeightMutation } from "./endpoints";
 import moment from "moment";
 
-export default function WeightRecord(setOpen) {
+export default function WeightRecord({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",

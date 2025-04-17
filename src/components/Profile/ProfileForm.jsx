@@ -14,6 +14,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useUpdateProfileMutation } from "../../pages/profile/endpoints";
 import { setProfileInfoAction } from "../../slices/authSlice";
+import { toast } from "react-toastify";
 // import { updateProfile } from "@/store/profileSlice"; // مسیر دقیق رو طبق ساختار خودت تنظیم کن
 
 const ProfileForm = () => {
@@ -41,7 +42,9 @@ const ProfileForm = () => {
 
   const handleSubmit = () => {
     dispatch(setProfileInfoAction(formData));
-    updateProfile(formData).then((res) => console.log(res.data.data));
+    updateProfile(formData).then((res) => {
+      toast.success(t("ToastMessage.SuccessProfileUpdated"));
+    });
   };
 
   return (

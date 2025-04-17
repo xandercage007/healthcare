@@ -31,7 +31,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
     {
       icon: <DescriptionOutlined />,
       name: t("Path.Reports"),
-      link: "/reports",
+      link: "/messages",
     },
     { icon: <Person2Outlined />, name: t("Path.Profile"), link: "/profile" },
     { icon: <WindowOutlined />, name: t("Path.Menu"), link: "/menu" },

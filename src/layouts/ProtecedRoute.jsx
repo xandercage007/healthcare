@@ -23,9 +23,17 @@ export default function ProtecedRoute() {
     ReactGA.send({ hitType: "pageview", page: location.pathname });
   }, [location]);
   useEffect(() => {
-    getUser().then((res) => {
-      dispatch(setProfileInfoAction(res.data.data));
-    });
+    getUser()
+      .then((res) => {
+        if (res.data.status !== 200) {
+          nav("/information", { replace: true });
+        } else {
+          dispatch(setProfileInfoAction(res.data.data));
+        }
+      })
+      .catch((res) => {
+        nav("/information", { replace: true });
+      });
   }, []);
   useEffect(() => {
     checkToken({ refresh: localStorage.getItem("refresh") })

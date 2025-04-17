@@ -1,7 +1,7 @@
 import React from "react";
 import GaugeComponent from "react-gauge-component";
 
-export default function CHDGuageChart({ value = "25" }) {
+export default function CHDGuageChart({ value = "0" }) {
   return (
     <div className="w-full shadow-[0px_0px_10px_rgba(0,0,0,.2)]">
       <GaugeComponent

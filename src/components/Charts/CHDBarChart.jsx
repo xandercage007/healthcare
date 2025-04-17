@@ -8,6 +8,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { useEffect } from "react";
 import { Bar } from "react-chartjs-2";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
@@ -40,9 +41,11 @@ export default function CHDBarChart({ data }) {
     "blood_glucose_level",
     "is_use_anti_hypertensive_medication",
   ];
-  const features = Object.entries(data?.feature_contributions).filter(([key]) =>
-    includeOnly.includes(key)
-  );
+
+  const features =
+    typeof data?.feature_contributions !== "object"
+      ? []
+      : Object.entries(data?.feature_contributions);
 
   const labels = features.map(([key]) => labelMap[key] || key);
   const values = features.map(([, val]) => Math.abs(val.absolute_impact));
@@ -101,6 +104,7 @@ export default function CHDBarChart({ data }) {
     },
   };
 
+  useEffect(() => {}, []);
   return (
     <div
       className="max-w-5xl mx-auto p-1 bg-white rounded-xl shadow-[0px_0px_10px_rgba(0,0,0,.2)]"

@@ -14,7 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import dayjs, { Dayjs } from "dayjs";
 
-export default function Height(setOpen) {
+export default function Height({ setOpen }) {
   const { t } = useTranslation();
   const [data, setData] = useState({
     measured_type: "gregorian",

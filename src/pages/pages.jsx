@@ -51,8 +51,8 @@ export default function useResponsiveLayoutSelector() {
         </NavbarLayout>
       </React.Suspense>
     ),
-    reports: (
-      <React.Suspense key={"reports"}>
+    messages: (
+      <React.Suspense key={"messages"}>
         <NavbarLayout>
           <Reports />
         </NavbarLayout>

@@ -14,7 +14,7 @@
   "Path": {
     "Home": "Home",
     "Profile": "Profile",
-    "Reports": "Reports",
+    "Reports": "Messages",
     "Menu": "Menu"
   },
   "Labels": {
@@ -156,6 +156,7 @@
     "SuccessRegister": "Registration successfully",
     "SuccessLogin": "Login successfully",
     "SuccessChangePassword": "Your password changed successfully",
-    "SuccessSaved": "Successfuly saved"
+    "SuccessSaved": "Successfuly saved",
+    "SuccessProfileUpdated": "Profile updated successfully"
   }
 }

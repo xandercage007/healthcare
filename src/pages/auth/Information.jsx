@@ -87,7 +87,7 @@ export default function Information() {
   };
   useEffect(() => {
     getUser().then((res) => {
-      if (res.first_name !== "" && res.last_name !== "") {
+      if (res.data.data.first_name !== "" && res.data.data.last_name !== "") {
         nav("/", { replace: true });
       }
     });
