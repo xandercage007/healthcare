@@ -11,9 +11,12 @@ import { useCheckTokenMutation } from "../pages/auth/endpoints";
 import { isAuthAction, setProfileInfoAction } from "../slices/authSlice";
 import ReactGA from "react-ga4";
 import { useGetUserInfoFetchMutation } from "../pages/profile/endpoints";
+import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function ProtecedRoute() {
   const location = useLocation();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const nav = useNavigate();
   const [checkToken] = useCheckTokenMutation();
@@ -25,8 +28,10 @@ export default function ProtecedRoute() {
   useEffect(() => {
     getUser()
       .then((res) => {
-        if (res.data.status !== 200) {
-          nav("/information", { replace: true });
+        if (!res.data.data.education) {
+          dispatch(setProfileInfoAction(res.data.data));
+          // nav("/information", { replace: true });
+          toast.warning(t("ToastMessage.CompleteProfile"), { delay: 2000 });
         } else {
           dispatch(setProfileInfoAction(res.data.data));
         }

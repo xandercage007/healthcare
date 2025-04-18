@@ -157,6 +157,8 @@
     "SuccessLogin": "Login successfully",
     "SuccessChangePassword": "Your password changed successfully",
     "SuccessSaved": "Successfuly saved",
-    "SuccessProfileUpdated": "Profile updated successfully"
+    "SuccessProfileUpdated": "Profile updated successfully",
+    "CompleteEducation": "Please complete education information in profile",
+    "CompleteProfile": "Please complete profile"
   }
 }

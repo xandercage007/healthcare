@@ -174,7 +174,7 @@ export default function Login() {
         >
           {t("Auth.Login")}
         </Typography>
-        <img src={logo} width={104} height={104} style={{ zIndex: 99999 }} />
+        <img src={logo} width={104} height={104} style={{ zIndex: 99 }} />
       </Box>
 
       <div className="absolute -right-28 -top-48 bg-[#00cec9] w-80 h-80 rounded-full shadow-xl" />

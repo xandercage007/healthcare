@@ -67,7 +67,7 @@ export default function Otp({
   //   }
   // }, [code]);
   return (
-    <Dialog open={open}>
+    <Dialog open={open} sx={{ zIndex: 9999999999 }}>
       <DialogTitle textAlign={"center"}>{t("Auth.EnterOtp")}</DialogTitle>
       <DialogContent
         sx={{

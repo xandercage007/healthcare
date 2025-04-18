@@ -71,7 +71,6 @@ export default function Header({ data }) {
   };
   useEffect(() => {
     welcomeMessage();
-    console.log(data);
   }, [data]);
   return (
     <div className="bg-[var(--bg-gray)] w-full h-72 rounded-b-[3rem] py-4 px-3 flex justify-between flex-col">

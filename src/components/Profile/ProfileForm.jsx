@@ -41,9 +41,12 @@ const ProfileForm = () => {
   };
 
   const handleSubmit = () => {
-    dispatch(setProfileInfoAction(formData));
+    // dispatch(setProfileInfoAction(formData));
     updateProfile(formData).then((res) => {
       toast.success(t("ToastMessage.SuccessProfileUpdated"));
+      // dispatch(setProfileInfoAction(formData));
+
+      window.location.reload();
     });
   };
 
