@@ -32,6 +32,8 @@ import GaugeComponent from "react-gauge-component";
 import CHDGuageChart from "../Charts/CHDGuageChart";
 import CHDPiChart from "../Charts/CHDPiChart";
 import CHDBarChart from "../Charts/CHDBarChart";
+import logo from "../../assets/images/logo.png";
+import chatbot from "../../assets/images/chatbot.png";
 export default function Header({ data }) {
   const { t } = useTranslation();
   const [openCheckUp, setCheckUp] = useState(false);
@@ -108,7 +110,7 @@ export default function Header({ data }) {
             justifyContent: "center",
             alignItems: "center",
             gap: "10px",
-            maxWidth: "15rem",
+            maxWidth: "17rem",
           }}
         >
           <Avatar
@@ -128,14 +130,18 @@ export default function Header({ data }) {
             alignItems: "center",
             gap: "10px",
             maxWidth: "10rem",
-            border: "2px solid white",
             backgroundColor: "var(--background-page)",
             borderRadius: "50%",
             width: "2.5rem",
             height: "2.5rem",
           }}
         >
-          <NotificationsNone fontSize="medium" />
+          <img
+            src={logo}
+            width={"100%"}
+            height={"100%"}
+            className="object-contain"
+          />
         </Box>
       </Box>
       <Box>
@@ -177,7 +183,7 @@ export default function Header({ data }) {
         </Button>
         <Button
           onClick={(e) => nav("/consult")}
-          className=""
+          className="flex justify-between items-center"
           sx={{
             outline: "3px solid white",
             minWidth: "80px",
@@ -186,11 +192,13 @@ export default function Header({ data }) {
             pl: ".5rem",
             color: "var(--text-primary)",
             borderRadius: "3rem",
-            background: "var(--background-page)",
+            background: "#FFA07F",
             fontSize: ".7rem",
+            overflow: "hidden",
           }}
         >
-          <ChatOutlined
+          <img src={chatbot} className="object-contain w-10 h-10" />
+          {/* <ChatOutlined
             fontSize="medium"
             sx={{
               background: "var(--color-white)",
@@ -199,8 +207,10 @@ export default function Header({ data }) {
               fontSize: "1.8rem",
               mr: "16px",
             }}
-          />
-          {t("Home.Consult")}
+          /> */}
+          <Typography width={"100%"} fontSize={"inherit"}>
+            {t("Home.Consult")}
+          </Typography>
         </Button>
         <Button
           onClick={(e) => dispatch(setNurseCall(true))}

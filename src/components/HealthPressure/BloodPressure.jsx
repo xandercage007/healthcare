@@ -22,8 +22,8 @@ export default function BloodPressure({ setOpen }) {
     date: dayjs(),
     time: dayjs(),
     measured_at: null,
-    systolic: 0,
-    diastolic: 0,
+    systolic: null,
+    diastolic: null,
   });
   const [createBloodPressure] = useCreateBloodPressureMutation();
   const sendData = () => {

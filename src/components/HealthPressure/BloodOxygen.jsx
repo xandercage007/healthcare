@@ -24,7 +24,7 @@ export default function BloodOxygen({ setOpen }) {
     measured_type: "gregorian",
     date: dayjs(),
     measured_at: null,
-    value: 0,
+    value: null,
   });
   const [createBloodOxygen] = useCreateBloodOxygenMutation();
   const sendData = () => {
@@ -85,7 +85,7 @@ export default function BloodOxygen({ setOpen }) {
             }}
             fullWidth
             label={t("Labels.Oxygen")}
-            helperText={t("Labels.Example", { example: "60" })}
+            helperText={t("Labels.Example", { example: "95" })}
           />
         </ListItem>
         <ListItem>

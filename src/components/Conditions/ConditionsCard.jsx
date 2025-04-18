@@ -70,11 +70,15 @@ export default function ConditionsCard({
         <Box className="flex justify-start items-center flex-row gap-1">
           <Typography fontSize={".8rem"}>{title}</Typography>
           <Typography color="var(--text-primary)">
-            {data[0]?.systolic ? data[0]?.systolic : data[0]?.value}
+            {data[data.length - 1]?.systolic
+              ? data[data.length - 1]?.systolic
+              : data[data.length - 1]?.value}
           </Typography>
 
           <Typography color="var(--text-primary)">
-            {data[0]?.diastolic ? "/ " + data[0]?.diastolic : ""}
+            {data[data.length - 1]?.diastolic
+              ? "/ " + data[data.length - 1]?.diastolic
+              : ""}
           </Typography>
         </Box>
       </Box>
@@ -84,8 +88,8 @@ export default function ConditionsCard({
       >
         <div className="w-2 h-2 bg-[var(--primary-color)] rounded-full" />
         <Typography fontSize={".8rem"}>
-          {data[0]?.measured_at &&
-            moment(data[0]?.measured_at).format("YYYY-MM-DD")}
+          {data[data.length - 1]?.measured_at &&
+            moment(data[data.length - 1]?.measured_at).format("YYYY-MM-DD")}
         </Typography>
       </Box>
     </Box>

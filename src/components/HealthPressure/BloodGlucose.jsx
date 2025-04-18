@@ -23,7 +23,7 @@ export default function BloodGlucose({ setOpen }) {
     measured_type: "gregorian",
     date: dayjs(),
     measured_at: null,
-    value: 0,
+    value: null,
     type: "fbs",
   });
   const [createBloodSugar] = useCreateBloodSugarMutation();

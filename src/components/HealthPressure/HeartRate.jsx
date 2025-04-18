@@ -20,7 +20,7 @@ export default function HeartRate({ setOpen }) {
     measured_type: "gregorian",
     date: dayjs(),
     measured_at: null,
-    value: 0,
+    value: null,
   });
   const [createHeartRate] = useCreateHeartRateMutation();
   const sendData = () => {

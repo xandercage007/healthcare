@@ -7,21 +7,11 @@ import {
   LinearScale,
   Tooltip,
   Legend,
-  PointElement,
-  LineElement,
 } from "chart.js";
-import { Bar, Line } from "react-chartjs-2";
+import { Bar } from "react-chartjs-2";
 import moment from "moment";
 
-// باید ماژول‌ها رو رجیستر کنیم
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Tooltip,
-  Legend
-);
+ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 export default function BloodPresChart({
   data = [],
@@ -37,14 +27,14 @@ export default function BloodPresChart({
         label: "dia",
         data: [],
         borderRadius: 8,
-        pointBackgroundColor: "blue",
+        backgroundColor: "blue",
         tension: 0.4,
       },
       {
         label: "sys",
         data: [],
         borderRadius: 8,
-        pointBackgroundColor: "red",
+        backgroundColor: "red",
         tension: 0.4,
       },
     ],
@@ -95,7 +85,7 @@ export default function BloodPresChart({
     <div className="w-full mx-auto p-2 bg-white shadow-xl rounded-2xl">
       <h2 className="text-xl font-semibold mb-4 text-center">{chartTitle}</h2>
       {chartData && (
-        <Line className="w-full" data={chartData} options={options} />
+        <Bar className="w-full" data={chartData} options={options} />
       )}
     </div>
   );

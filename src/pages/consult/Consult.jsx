@@ -19,6 +19,8 @@ import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
 import Markdown from "react-markdown";
 import MarkdownTypewriter from "../../components/MarkDownTypeWriter/MarkDownTypeWriter";
+import chatbot from "../../assets/images/chatbot.png";
+
 import { t } from "i18next";
 export default function Consult() {
   const [createChat, { isLoading }] = useCreateChatMutation();
@@ -126,7 +128,10 @@ export default function Consult() {
                 gap: 1,
               }}
             >
-              <Avatar sx={{ outline: "1px solid rgba(0,0,0,.4)" }}>
+              <Avatar
+                src={msg.sender !== "user" && chatbot}
+                sx={{ outline: "1px solid rgba(0,0,0,.4)" }}
+              >
                 {msg.sender === "user" ? "U" : <BotIcon />}
               </Avatar>
               <Paper

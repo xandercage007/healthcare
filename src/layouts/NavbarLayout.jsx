@@ -15,11 +15,14 @@ import {
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Avatar, Box, Typography } from "@mui/material";
+import { useGetMessagesMutation } from "../pages/reports/endpoints";
 
 export default function NavbarLayout({ children, styleObject = {} }) {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const nav = useNavigate();
+  const [getMessages] = useGetMessagesMutation();
+  const [unreadMessages, setUnreadMessages] = useState(0);
   const noNavBar = [
     "/pancreasConditions",
     "/bloodConditions",
@@ -40,14 +43,19 @@ export default function NavbarLayout({ children, styleObject = {} }) {
 
   const handleScroll = () => {
     const scrollY = window.scrollY;
-    // اگر اسکرول به پایین بره و از 200 پیکسل بیشتر بشه، کامپوننت رو مخفی کن
     if (scrollY > 30) {
       setIsHidden(true);
     } else {
       setIsHidden(false);
     }
   };
-
+  useEffect(() => {
+    getMessages().then((res) => {
+      setUnreadMessages(
+        res.data?.data.filter((item) => item.is_read === false).length
+      );
+    });
+  }, []);
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     return () => {
@@ -156,8 +164,15 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                         ? "var(--primary-color)"
                         : "var(--background-page)",
                     }}
-                    className="z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                    className="relative z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
                   >
+                    {item.link === "/messages" && unreadMessages > 0 && (
+                      <div className="absolute -right-2 -top-2 bg-[--primary-color] w-7 h-7 flex justify-center items-center rounded-full shadow-[0px_0px_6px_rgba(0,0,0,.4)]">
+                        <Typography fontWeight={700} textAlign={"center"}>
+                          {unreadMessages}
+                        </Typography>
+                      </div>
+                    )}
                     <Link
                       to={item.link}
                       className={`flex justify-center items-center gap-2 cursor-pointer`}

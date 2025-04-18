@@ -20,7 +20,7 @@ export default function Height({ setOpen }) {
     measured_type: "gregorian",
     date: dayjs(),
     measured_at: null,
-    value: 0,
+    value: null,
   });
   const [createBmi] = useCreateBmiMutation();
   const [createHight] = useCreateHeightMutation();
