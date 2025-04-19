@@ -10,6 +10,7 @@ import Otp from "../../components/Otp/Otp";
 import { useDispatch } from "react-redux";
 import { setSignUpInfoAction } from "../../slices/authSlice";
 import logo from "../../assets/images/logo.png";
+import ChangeLng from "../../components/ChangeLng/ChangeLng";
 export default function SignUp() {
   const { t } = useTranslation();
   const [openOtpModal, setOtpModal] = useState(false);
@@ -108,6 +109,7 @@ export default function SignUp() {
       >
         {t("Auth.Login")}
       </Button>
+      <ChangeLng />
       <Otp open={openOtpModal} setOpen={setOtpModal} urlTo="/information" />
     </Box>
   );

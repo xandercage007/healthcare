@@ -27,6 +27,7 @@ import { Close, PasswordOutlined } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import Otp from "../../components/Otp/Otp";
 import logo from "../../assets/images/logo.png";
+import ChangeLng from "../../components/ChangeLng/ChangeLng";
 export default function Login() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -216,6 +217,7 @@ export default function Login() {
       >
         {t("Auth.SignUp")}
       </Button>
+      <ChangeLng />
     </Box>
   );
 }
