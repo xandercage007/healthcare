@@ -5,10 +5,10 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function CHDPiChart({ contributions }) {
   const systolic =
-    contributions?.feature_contributions.systolic_blood_pressure
+    contributions?.feature_contributions?.systolic_blood_pressure
       ?.contribution_to_risk || 0;
   const diastolic =
-    contributions?.feature_contributions.diastolic_blood_pressure
+    contributions?.feature_contributions?.diastolic_blood_pressure
       ?.contribution_to_risk || 0;
 
   const data = {

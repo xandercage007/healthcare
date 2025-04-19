@@ -5,6 +5,7 @@ import {
   Edit,
   Info,
   Key,
+  Language,
   LogoutOutlined,
   NotificationsNone,
   PasswordOutlined,
@@ -44,7 +45,7 @@ import PrivacyAndPolicies from "../../components/ProfileItems/PrivacyAndPolicies
 import ChangePassword from "../../components/ProfileItems/ChangePassword";
 import ChdRecord from "../../components/HealthPressure/ChdRecord";
 import ProfileForm from "../../components/Profile/ProfileForm";
-
+import ChangeLng from "../../components/ChangeLng/ChangeLng";
 export default function Profile() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -84,6 +85,12 @@ export default function Profile() {
       icon: <Info />,
       color: "rgb(0, 210, 211)",
     },
+    {
+      id: "changelng",
+      title: t("Profile.ChangeLng"),
+      icon: <Language />,
+      color: "rgb(0, 210, 211)",
+    },
   ];
   useEffect(() => {
     getUserInfo().then((res) => {
@@ -98,7 +105,8 @@ export default function Profile() {
       item.id === "support" ||
       item.id === "privacy" ||
       item.id === "password" ||
-      item.id === "chd"
+      item.id === "chd" ||
+      item.id === "changelng"
     ) {
       setOpen(true);
     }
@@ -129,6 +137,7 @@ export default function Profile() {
               <ChangePassword setOpen={setOpen} />
             )}
             {selectedItem?.id === "chd" && <ChdRecord />}
+            {selectedItem?.id === "changelng" && <ChangeLng sx={{ mt: 2 }} />}
           </div>
         </SheetContent>
       </Sheet>

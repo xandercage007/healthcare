@@ -13,6 +13,8 @@ import {
   Button,
 } from "@mui/material";
 import { useCreateCHDMutation } from "./endpoints";
+import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const educationOptions = [
   { value: 0, label: "Illiterate" },
@@ -27,6 +29,7 @@ const educationOptions = [
 
 export default function ChdRecord({ onSubmit }) {
   const [createChd] = useCreateCHDMutation();
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
@@ -59,7 +62,15 @@ export default function ChdRecord({ onSubmit }) {
 
   const handleSubmit = () => {
     // onSubmit?.(form);
-    createChd(form);
+    createChd(form)
+      .then((res) => {
+        res.data.status === 200
+          ? toast.success(t("ToastMessage.SuccessProfileUpdated"))
+          : toast.error(res.data.data.message);
+      })
+      .catch((res) => {
+        toast.error(res.response.message);
+      });
   };
 
   return (

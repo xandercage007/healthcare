@@ -57,17 +57,17 @@ export default function LungConditions() {
           </Stack>
         )} */}
 
-        {/* <Divider textAlign="left" sx={{ my: 2 }}>
-          <Chip label="Medicine Use History" variant="outlined" />
+        <Divider textAlign="left" sx={{ my: 2 }}>
+          <Chip label={t("Health.MedicineUseHistory")} variant="outlined" />
         </Divider>
         <Stack spacing={0.5}>
           {(data?.drugHistory?.medicine_use_history || []).map((item, i) => (
             <InfoRow key={i} label={`Medicine ${i + 1}`} value={item} />
           ))}
-        </Stack> */}
+        </Stack>
 
         <Divider textAlign="left" sx={{ my: 2 }}>
-          <Chip label="Drug Use History" variant="outlined" />
+          <Chip label={t("Health.DrugUsedHistory")} variant="outlined" />
         </Divider>
         <InfoRow
           label={t("Health.DrugUsedHistory")}

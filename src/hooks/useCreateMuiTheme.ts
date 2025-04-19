@@ -96,22 +96,29 @@ export default function useCreateMuiTheme(){
               borderWidth: "1px",
             },
           "& .MuiInputBase-input": { zIndex: 9 },
-          "& .Mui-error": {},
+          "& .MuiSelect-icon": {
+            zIndex: 99999,
+          },
           "& .MuiFormHelperText-root": {
-            color: "orange",
+            color: "red",
             fontWeight: 500,
           },
         };
-  const typographyFontFamilyPersian = language !== "en"?{fontFamily:"iransans, sans-serif",color:"white"}:{fontFamily:"iransans, Roboto, Helvetica, Arial, sans-serif",color:"white",button:{textTransform: 'none'}}
+  const typographyFontFamilyPersian =
+    language !== "en"
+      ? { fontFamily: "iransans, sans-serif", color: "white" }
+      : {
+          fontFamily: "iransans, Roboto, Helvetica, Arial, sans-serif",
+          color: "white",
+          button: { textTransform: "none" },
+        };
   const muiButton = {
-
-        color: "--text-color", // رنگ متن دکمه‌ها
-        background:"var(--secondary-color)",
-        minHeight:"0",
-        minWidth:"0",
-        border:"1px solid white"
-      
-  }
+    color: "--text-color",
+    background: "var(--secondary-color)",
+    minHeight: "0",
+    minWidth: "0",
+    border: "1px solid white",
+  };
   return createTheme({
     
     typography:typographyFontFamilyPersian,

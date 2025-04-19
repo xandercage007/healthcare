@@ -164,7 +164,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                         ? "var(--primary-color)"
                         : "var(--background-page)",
                     }}
-                    className="relative z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)]"
+                    className="relative z-50 transition duration-500 flex justify-center items-center gap-1 rounded-full outline outline-[5px] outline-white shadow-[0_0_8px_rgba(255,255,255,1)] cursor-pointer"
                   >
                     {item.link === "/messages" && unreadMessages > 0 && (
                       <div className="absolute -right-2 -top-2 bg-[--primary-color] w-7 h-7 flex justify-center items-center rounded-full shadow-[0px_0px_6px_rgba(0,0,0,.4)]">
@@ -175,7 +175,7 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                     )}
                     <Link
                       to={item.link}
-                      className={`flex justify-center items-center gap-2 cursor-pointer`}
+                      className={`flex justify-center items-center gap-2 `}
                     >
                       <span
                         className={`${

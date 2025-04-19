@@ -2,7 +2,13 @@ import {
   BloodtypeOutlined,
   MedicalInformationOutlined,
 } from "@mui/icons-material";
-import { Button, InputAdornment, ListItem, TextField } from "@mui/material";
+import {
+  Button,
+  InputAdornment,
+  ListItem,
+  MenuItem,
+  TextField,
+} from "@mui/material";
 import {
   DatePicker,
   LocalizationProvider,
@@ -26,12 +32,17 @@ export default function BloodGlucose({ setOpen }) {
     value: null,
     type: "fbs",
   });
+  const [typeInput, setTypeInput] = useState("mg/dl");
+
   const [createBloodSugar] = useCreateBloodSugarMutation();
   const sendData = () => {
     setOpen(false);
+    const calcValue =
+      typeInput === "mmol/L" ? data.value * 18.0156 : data.value;
     createBloodSugar([
       {
         ...data,
+        value: calcValue.toFixed(0),
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
@@ -69,6 +80,18 @@ export default function BloodGlucose({ setOpen }) {
             />
           </LocalizationProvider>
         </ListItem>
+        <ListItem>
+          <TextField
+            fullWidth
+            label={t("Labels.SelectTypeInput")}
+            select
+            value={typeInput}
+            onChange={(e) => setTypeInput(e.target.value)}
+          >
+            <MenuItem value={"mg/dl"}>{t("Labels.MgDl")}</MenuItem>
+            <MenuItem value={"mmol/L"}>{t("Labels.Mmoll")}</MenuItem>
+          </TextField>
+        </ListItem>
         <ListItem className="flex flex-col gap-1 !items-start">
           <TextField
             type="number"
@@ -84,7 +107,7 @@ export default function BloodGlucose({ setOpen }) {
               },
             }}
             fullWidth
-            label={t("Labels.Glucose")}
+            label={t("Labels.Glucose", { type: typeInput })}
             helperText={t("Labels.Example", { example: "80" })}
           />
         </ListItem>

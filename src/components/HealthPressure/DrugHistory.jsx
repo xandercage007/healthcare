@@ -64,7 +64,7 @@ export default function DrugHistory({ setOpen }) {
 
   return (
     <Paper elevation={0} className="">
-      <Box display="flex" flexDirection="column" gap={2}>
+      <Box display="flex" flexDirection="column" gap={2} mt={2}>
         {/* <FormControlLabel
           control={
             <Checkbox
@@ -97,7 +97,7 @@ export default function DrugHistory({ setOpen }) {
           {t("Health.MedicineHistory")}
         </Typography> */}
 
-        {/* {form.medicine_use_history.map((med, index) => (
+        {form.medicine_use_history.map((med, index) => (
           <TextField
             key={`med-history-${index}`}
             label={t("Health.UsedMedicine")}
@@ -106,7 +106,7 @@ export default function DrugHistory({ setOpen }) {
               handleArrayChange("medicine_use_history", index, e.target.value)
             }
           />
-        ))} */}
+        ))}
 
         <FormControlLabel
           control={

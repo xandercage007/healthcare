@@ -44,6 +44,14 @@ export default function ProfileInfo({ profile = {} }) {
           </Typography>
         </ListItem>
         <Divider />
+        <ListItem className="flex flex-col gap-1 !items-start">
+          <Typography fontWeight={700}>
+            {t("Profile.EmergencyNumber")}
+          </Typography>
+          <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
+            {profile.emergency_number}
+          </Typography>
+        </ListItem>
       </List>
     </Box>
   );

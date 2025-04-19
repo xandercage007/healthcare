@@ -15,6 +15,7 @@ import {
   useGetHeartRateMutation,
   useGetWeightMutation,
 } from "./endpoints";
+import { toast } from "react-toastify";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -57,15 +58,17 @@ export default function Home() {
     getWeight().then((res) =>
       setData((prev) => ({ ...prev, weight: res.data?.data }))
     );
-    getBmi().then((res) =>
-      setData((prev) => ({ ...prev, bmi: res.data?.data }))
-    );
+
     getDrugHistory().then((res) =>
       setData((prev) => ({ ...prev, drugHistory: res.data?.data }))
     );
-    getCheckUp().then((res) =>
-      setData((prev) => ({ ...prev, CHD: res.data?.data }))
-    );
+    getCheckUp()
+      .then((res) => {
+        if (res.data?.status === 200) {
+          setData((prev) => ({ ...prev, CHD: res.data?.data }));
+        }
+      })
+      .catch((res) => toast.error(res.data?.message));
   }, []);
   return (
     <Box

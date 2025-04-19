@@ -1,4 +1,10 @@
-import { Button, InputAdornment, ListItem, TextField } from "@mui/material";
+import {
+  Button,
+  InputAdornment,
+  ListItem,
+  MenuItem,
+  TextField,
+} from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { Box, List } from "@mui/material";
@@ -22,16 +28,17 @@ export default function Cholestrol({ setOpen }) {
     value: null,
   });
   const [createCholestrol] = useCreateCholestrolMutation();
+  const [typeInput, setTypeInput] = useState("mgdl");
   const sendData = () => {
     setOpen(false);
+    const calcValue = typeInput === "mmoll" ? data.value * 18.0156 : data.value;
     createCholestrol({
       ...data,
+      value: calcValue.toFixed(0),
       measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
     }).then(
       (res) =>
-        res.data.status === 201 ||
-        (res.data.status === 200 &&
-          toast.success(t("ToastMessage.SuccessSaved")))
+        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
     );
   };
 
@@ -64,6 +71,18 @@ export default function Cholestrol({ setOpen }) {
             />
           </LocalizationProvider>
         </ListItem>
+        <ListItem>
+          <TextField
+            fullWidth
+            label={t("Labels.SelectTypeInput")}
+            select
+            value={typeInput}
+            onChange={(e) => setTypeInput(e.target.value)}
+          >
+            <MenuItem value={"mgdl"}>{t("Labels.MgDl")}</MenuItem>
+            <MenuItem value={"mmoll"}>{t("Labels.Mmoll")}</MenuItem>
+          </TextField>
+        </ListItem>
         <ListItem className="flex flex-col gap-1 !items-start">
           <TextField
             type="number"
@@ -79,7 +98,7 @@ export default function Cholestrol({ setOpen }) {
               },
             }}
             fullWidth
-            label={t("Labels.Cholestrol")}
+            label={t("Labels.Cholestrol", { type: typeInput })}
           />
         </ListItem>
         <ListItem>

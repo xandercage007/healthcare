@@ -30,9 +30,9 @@
     "Pressure": "Pressure {{pressureType}}",
     "Heart": "Heart rate (Bpm)",
     "Oxygen": "Oxygen (%)",
-    "Glucose": "Glucose (mg/dl)",
+    "Glucose": "Glucose ({{type}})",
     "Weight": "Weight (kg)",
-    "Cholestrol": "Cholestrol (mg/dl)",
+    "Cholestrol": "Cholestrol ({{type}})",
     "Bmi": "Bmi",
     "EnterUserNameAndEmail": "Please enter username and email",
     "Submit": "Submit",
@@ -41,7 +41,10 @@
     "RegisterForm": "Registration form",
     "AgreeWith": "Agree with",
     "CreateAccount": "Create account",
-    "New": "New"
+    "New": "New",
+    "MgDl": "mg/dl",
+    "Mmoll": "mmol/L",
+    "SelectTypeInput": "Select type input"
   },
   "Profile": {
     "Welcome": "Good morning",
@@ -93,7 +96,9 @@
     "Associate": "Associate",
     "Bachelor": "Bachelor",
     "HighSchool": "Hight school",
-    "PhD": "PHD"
+    "PhD": "PHD",
+    "ChangeLng": "Language",
+    "EmergencyNumber": "Emergency number"
   },
   "Home": {
     "CheckUp": "Checkup",
@@ -105,7 +110,8 @@
     "UsernameNotAvailable": "Username not available",
     "RequiredField": "{{fieldName}} is Required",
     "LoginFailed": "Username or password is Wrong!",
-    "TermsNotAgree": "You are not Allowed Terms & Conditions"
+    "TermsNotAgree": "You are not Allowed Terms & Conditions",
+    "Min8Char": "Must Contain 8 Characters, One Uppercase, One Lowercase"
   },
   "Health": {
     "Health": "Health",
@@ -139,7 +145,8 @@
     "HadYouStroke": "Had you stroke?",
     "ChronicConditionForm": "Chronic Condition Form",
     "DiagnosisDate": "Diagnosis Date",
-    "Height": "Height"
+    "Height": "Height",
+    "MedicineUseHistory": "Antihypertensive medications history"
   },
   "General": {
     "SupportTitle": "Need assistance or have a question about our program? Our dedicated team is here to help.",

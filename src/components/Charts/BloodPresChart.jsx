@@ -40,17 +40,9 @@ export default function BloodPresChart({
     ],
   };
   useEffect(() => {
-    const uniqueData = data.reduce(
-      (acc, item) => {
-        const date = moment(item.measured_at).format("YYYY-MM-DD");
-        if (!acc.map.has(date)) {
-          acc.map.set(date, true);
-          acc.result.push(item);
-        }
-        return acc;
-      },
-      { map: new Map(), result: [] }
-    ).result;
+    console.log(data);
+
+    const uniqueData = [...data];
     uniqueData.sort(
       (a, b) => new Date(a.measured_at) - new Date(b.measured_at)
     );
@@ -63,7 +55,7 @@ export default function BloodPresChart({
       obj.datasets[1].data.push(item.systolic); // sys
     });
     setChartData(obj);
-  }, [data]);
+  }, []);
   const options = {
     responsive: true,
     plugins: {

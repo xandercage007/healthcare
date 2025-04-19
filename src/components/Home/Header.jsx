@@ -34,10 +34,13 @@ import CHDPiChart from "../Charts/CHDPiChart";
 import CHDBarChart from "../Charts/CHDBarChart";
 import logo from "../../assets/images/logo.png";
 import chatbot from "../../assets/images/chatbot.png";
+import { useGetCheckUpMutation } from "../../pages/home/endpoints";
+import { toast } from "react-toastify";
 export default function Header({ data }) {
   const { t } = useTranslation();
   const [openCheckUp, setCheckUp] = useState(false);
   const [randomPercent, setRandomPercent] = useState(10);
+  const [getCheckUp] = useGetCheckUpMutation();
   const [welcome, setWelcome] = useState("");
   const { profile } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
@@ -46,6 +49,15 @@ export default function Header({ data }) {
   const checkupHandler = () => {
     setRandomPercent(Math.floor(Math.random() * 50));
     setCheckUp(true);
+    getCheckUp()
+      .then((res) => {
+        if (res.data?.status === 200) {
+          console.log(res);
+        } else {
+          toast.error(res.error?.data?.detail);
+        }
+      })
+      .catch((res) => toast.error(res.data?.message));
   };
   const getButtonColor = () => {
     if (data?.cardiovascular_risk_percentage > 20) return "#FF0000";
@@ -196,7 +208,7 @@ export default function Header({ data }) {
             overflow: "hidden",
           }}
         >
-          <img src={chatbot} className="object-contain w-10 h-10" />
+          <img src={chatbot} className="object-contain w-8 h-8 mr-2" />
           {/* <ChatOutlined
             fontSize="medium"
             sx={{

@@ -6,6 +6,7 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
+  InputAdornment,
   TextField,
   Typography,
 } from "@mui/material";
@@ -23,11 +24,13 @@ import {
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Close, PasswordOutlined } from "@mui/icons-material";
+import { Close, Password, PasswordOutlined, Person } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import Otp from "../../components/Otp/Otp";
 import logo from "../../assets/images/logo.png";
 import ChangeLng from "../../components/ChangeLng/ChangeLng";
+import { Eye, EyeClosed } from "lucide-react";
+import zIndex from "@mui/material/styles/zIndex";
 export default function Login() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -37,6 +40,7 @@ export default function Login() {
   const [forgotPassword] = useForgotPasswordMutation();
   const [checkToken] = useCheckTokenMutation();
   const [resetPassword] = useResetPasswordMutation();
+  const [showPass, setShowPass] = useState(false);
   const { username, email_or_phone } = useSelector((state) => state.auth);
   const nav = useNavigate();
   const schema = yup
@@ -190,10 +194,16 @@ export default function Login() {
         {...register("password")}
         error={!!errors.password}
         helperText={errors.password?.message}
-        type="password"
+        type={showPass ? "text" : "password"}
         sx={{ color: "var(--text-primary)" }}
         label={t("Labels.Password")}
-      />
+      >
+        {showPass ? (
+          <Eye fontSize="medium" onClick={(e) => setShowPass(false)} />
+        ) : (
+          <EyeClosed fontSize="medium" onClick={(e) => setShowPass(true)} />
+        )}
+      </TextField>
       <Link
         className="flex items-center justify-start gap-1"
         onClick={(e) => setOpenForgot(true)}

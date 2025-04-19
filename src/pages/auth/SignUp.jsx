@@ -28,6 +28,12 @@ export default function SignUp() {
         .required(
           t("Errors.RequiredField", { fieldName: t("Labels.EmailOrPhone") })
         ),
+      password: yup
+        .string()
+        .matches(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/,
+          t("Errors.Min8Char")
+        ),
     })
     .required();
   const nav = useNavigate();
@@ -93,6 +99,12 @@ export default function SignUp() {
         label={t("Labels.UserName")}
         error={!!errors.username}
         helperText={errors.username?.message}
+      />
+      <TextField
+        {...register("password")}
+        label={t("Labels.Password")}
+        error={!!errors.password}
+        helperText={errors.password?.message}
       />
       <Button
         sx={{

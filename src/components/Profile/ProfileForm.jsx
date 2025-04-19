@@ -43,10 +43,12 @@ const ProfileForm = () => {
   const handleSubmit = () => {
     // dispatch(setProfileInfoAction(formData));
     updateProfile(formData).then((res) => {
-      toast.success(t("ToastMessage.SuccessProfileUpdated"));
+      if (res.data.status === 200) {
+        toast.success(t("ToastMessage.SuccessProfileUpdated"));
+      }
       // dispatch(setProfileInfoAction(formData));
 
-      window.location.reload();
+      // window.location.reload();
     });
   };
 
@@ -94,14 +96,20 @@ const ProfileForm = () => {
         onChange={handleChange}
         fullWidth
       />
-
+      <TextField
+        label={t("Profile.EmergencyNumber")}
+        name="emergency_number"
+        value={formData.emergency_number || ""}
+        onChange={handleChange}
+        fullWidth
+      />
       <FormControl fullWidth>
         <InputLabel>{t("Profile.Gender")}</InputLabel>
         <Select
           name="gender"
           value={formData.gender || ""}
           onChange={handleChange}
-          label="جنسیت"
+          label={t("Profile.Gender")}
         >
           <MenuItem value="male">{t("Profile.Male")}</MenuItem>
           <MenuItem value="female">{t("Profile.Female")}</MenuItem>
@@ -189,11 +197,12 @@ const ProfileForm = () => {
         </Select>
       </FormControl>
 
-      <FormControl fullWidth>
+      <FormControl required fullWidth>
         <InputLabel>{t("Profile.Education")}</InputLabel>
         <Select
+          required
           name="education"
-          value={formData.education || ""}
+          value={formData.education || "0"}
           onChange={handleChange}
           label={t("Profile.Education")}
         >

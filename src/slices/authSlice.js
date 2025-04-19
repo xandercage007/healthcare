@@ -9,6 +9,7 @@ const initialState = {
   email_or_phone: "",
   token_type: "register",
   profile: {
+    emergency_number: "",
     gender: "",
     birthdate: "",
     first_name: "",
@@ -41,6 +42,7 @@ export const authSlice = createSlice({
     setSignUpInfoAction: (state, { payload }) => {
       state.email_or_phone = payload.email_or_phone;
       state.username = payload.username;
+      state.password = payload.password;
     },
     isAuthAction: (state, action) => {
       state.authorized = action.payload;

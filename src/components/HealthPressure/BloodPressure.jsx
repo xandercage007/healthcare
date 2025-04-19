@@ -38,9 +38,7 @@ export default function BloodPressure({ setOpen }) {
       },
     ]).then(
       (res) =>
-        res.data.status === 201 ||
-        (res.data.status === 200 &&
-          toast.success(t("ToastMessage.SuccessSaved")))
+        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
     );
   };
 

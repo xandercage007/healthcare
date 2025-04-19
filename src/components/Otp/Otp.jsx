@@ -5,6 +5,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  InputAdornment,
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
@@ -19,6 +20,7 @@ import {
 } from "../../pages/auth/endpoints";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { Eye, EyeClosed } from "lucide-react";
 
 export default function Otp({
   open,
@@ -27,13 +29,14 @@ export default function Otp({
   resetPassword = false,
 }) {
   const { t } = useTranslation();
-  const { code, username, email_or_phone, token_type } = useSelector(
+  const { code, username, email_or_phone, token_type, password } = useSelector(
     (state) => state.auth
   );
   const nav = useNavigate();
   const dispatch = useDispatch();
   const [verifyOtp] = useVerifyOtpMutation();
   const [createResetPassword] = useResetPasswordMutation();
+  const [showPass, setShowPass] = useState(false);
   const [new_password, setNewPassword] = useState("");
   const handleCodeInputChange = (value) => {
     dispatch(setOtpAction(value));
@@ -51,7 +54,7 @@ export default function Otp({
             setOpen(false);
           }
         })
-      : verifyOtp({ code, username, email_or_phone, token_type })
+      : verifyOtp({ code, username, email_or_phone, token_type, password })
           .then((res) => {
             localStorage.setItem("token", res.data.data.tokens.access);
             localStorage.setItem("refresh", res.data.data.tokens.refresh);
@@ -77,6 +80,7 @@ export default function Otp({
           alignItems: "center",
           flexDirection: "column",
           gap: 4,
+          overflowX: "hidden",
         }}
       >
         <ReactCodeInput
@@ -103,7 +107,7 @@ export default function Otp({
           <TextField
             fullWidth
             name="new_password"
-            type="password"
+            type={showPass ? "text" : "password"}
             label={"New password"}
             onChange={(e) => setNewPassword(e.target.value)}
           />
