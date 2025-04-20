@@ -46,6 +46,7 @@
     "react-lottie": "^1.2.10",
     "react-markdown": "^10.1.0",
     "react-multi-carousel": "^2.8.5",
+    "react-phone-input-2": "^2.15.1",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.1.5",
     "react-time-picker": "^7.0.0",

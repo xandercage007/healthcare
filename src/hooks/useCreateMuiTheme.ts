@@ -1,11 +1,14 @@
 // import {useTranslation} from "react-i18next";
 import { Padding } from "@mui/icons-material";
 import {createTheme} from "@mui/material/styles";
+import { useTranslation } from "react-i18next";
 
-export default function useCreateMuiTheme(){
-  // const {i18n:{dir,language}} = useTranslation()
-  const dir = () => "ltr"
-  const language = "en"
+export default function useCreateMuiTheme() {
+  // const {
+  //   i18n: { dir, language },
+  // } = useTranslation();
+  const dir = () => "ltr";
+  const language = "en";
 
   // Configuration for rtl theme
   const textFieldRight =
@@ -120,15 +123,14 @@ export default function useCreateMuiTheme(){
     border: "1px solid white",
   };
   return createTheme({
-    
-    typography:typographyFontFamilyPersian,
-    components:{
-      MuiTextField:{
-        styleOverrides:{root:{...textFieldRight}}
+    typography: typographyFontFamilyPersian,
+    components: {
+      MuiTextField: {
+        styleOverrides: { root: { ...textFieldRight } },
       },
-      MuiButton:{
-        styleOverrides:{root:{...muiButton}}
-      }
-    }
+      MuiButton: {
+        styleOverrides: { root: { ...muiButton } },
+      },
+    },
   });
 }

@@ -49,7 +49,7 @@ export default function DiseasesRecord({ onSubmit, setOpen }) {
     const initialState = {};
     conditionFields.forEach(({ key }) => {
       initialState[key] = false;
-      initialState[`${key}_diagnosis_date`] = "";
+      initialState[`${key}_diagnosis_date`] = null;
     });
     return initialState;
   });
@@ -65,12 +65,13 @@ export default function DiseasesRecord({ onSubmit, setOpen }) {
 
   const handleSubmit = () => {
     setOpen(false);
-    createDisases(form).then(
-      (res) =>
-        res.data.status === 201 ||
-        (res.data.status === 200 &&
-          toast.success(t("ToastMessage.SuccessSaved")))
-    );
+    createDisases(form)
+      .then(
+        (res) =>
+          res.data?.status !== 401 &&
+          toast.success(t("ToastMessage.SuccessSaved"))
+      )
+      .catch((res) => {});
   };
 
   return (

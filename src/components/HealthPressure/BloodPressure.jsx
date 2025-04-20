@@ -119,7 +119,7 @@ export default function BloodPressure({ setOpen }) {
             }}
             fullWidth
             label={t("Labels.Pressure", { pressureType: "SYS" })}
-            helperText={t("Labels.Example", { example: "80" })}
+            helperText={t("Labels.Example", { example: "120" })}
           />
         </ListItem>
         <ListItem className="flex flex-col gap-1 !items-start">
@@ -138,7 +138,7 @@ export default function BloodPressure({ setOpen }) {
             }}
             fullWidth
             label={t("Labels.Pressure", { pressureType: "DIA" })}
-            helperText={t("Labels.Example", { example: "120" })}
+            helperText={t("Labels.Example", { example: "80" })}
           />
         </ListItem>
         <ListItem>

@@ -19,7 +19,7 @@ export default function ChangeLng(styles) {
         label="Language"
       >
         <MenuItem value="en">English</MenuItem>
-        <MenuItem value="de">Deutsch</MenuItem>
+        <MenuItem value="de">Dutch</MenuItem>
       </Select>
     </FormControl>
   );

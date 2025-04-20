@@ -111,7 +111,8 @@
     "RequiredField": "{{fieldName}} is Required",
     "LoginFailed": "Username or password is Wrong!",
     "TermsNotAgree": "You are not Allowed Terms & Conditions",
-    "Min8Char": "Must Contain 8 Characters, One Uppercase, One Lowercase"
+    "Min8Char": "Must Contain 8 Characters, One Uppercase, One Lowercase",
+    "EmergencyNumberError": "The emergency number must have the prefix example:31112546"
   },
   "Health": {
     "Health": "Health",

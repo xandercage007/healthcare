@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { Provider } from 'react-redux'
 import { store } from "./slices/store.ts";
 import "react-multi-carousel/lib/styles.css";
+import "react-phone-input-2/lib/style.css";
 import ReactGA from "react-ga4";
 
 ReactGA.initialize("G-Y1B5B4KW88");

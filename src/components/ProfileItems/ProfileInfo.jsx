@@ -12,14 +12,14 @@ export default function ProfileInfo({ profile = {} }) {
         <ListItem className="flex flex-col gap-1 !items-start">
           <Typography fontWeight={700}>{t("Profile.BirthDate")}</Typography>
           <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-            {profile.birthdate}
+            {profile?.birthdate}
           </Typography>
         </ListItem>
         <Divider />
         <ListItem className="flex flex-col gap-1 !items-start">
           <Typography fontWeight={700}>{t("Profile.Gender")}</Typography>
           <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-            {profile.gender}
+            {profile?.gender}
           </Typography>
         </ListItem>
         <Divider />
@@ -40,7 +40,7 @@ export default function ProfileInfo({ profile = {} }) {
         <ListItem className="flex flex-col gap-1 !items-start">
           <Typography fontWeight={700}>{t("Profile.Age")}</Typography>
           <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-            {moment().diff(profile.birthdate, "year")}
+            {moment().diff(profile?.birthdate, "year")}
           </Typography>
         </ListItem>
         <Divider />
@@ -49,7 +49,7 @@ export default function ProfileInfo({ profile = {} }) {
             {t("Profile.EmergencyNumber")}
           </Typography>
           <Typography fontWeight={300} fontSize={".8rem"} pl={1}>
-            {profile.emergency_number}
+            {profile?.emergency_number}
           </Typography>
         </ListItem>
       </List>

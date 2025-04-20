@@ -32,9 +32,7 @@ export default function WeightRecord({ setOpen }) {
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(
-      (res) =>
-        res.data.status === 201 ||
-        (res.data.status === 200 && toast.success("Successfuly saved"))
+      (res) => res.data.status !== 401 && toast.success("Successfuly saved")
     );
   };
   return (

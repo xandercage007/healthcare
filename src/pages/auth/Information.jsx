@@ -71,12 +71,18 @@ export default function Information() {
         },
       })
         .then((res) => {
-          res.data.status == 200 &&
+          console.log(res);
+
+          if (res.data.status === 200) {
             toast.success(t("ToastMessage.SuccessRegister"), {
               onClose: () => {
                 nav("/profile");
               },
             });
+          } else if (res.data.status === 401) {
+            localStorage.clear();
+            nav("/login", { replace: true });
+          }
         })
         .catch((res) => {
           console.log(res);
@@ -87,8 +93,13 @@ export default function Information() {
   };
   useEffect(() => {
     getUser().then((res) => {
-      if (res.data.data.first_name !== "" && res.data.data.last_name !== "") {
+      console.log(res);
+
+      if (res.data?.data.first_name !== "" && res.data?.data.last_name !== "") {
         nav("/", { replace: true });
+      } else if (res.data.status === 401) {
+        localStorage.clear();
+        nav("/login", { replace: true });
       }
     });
   }, []);

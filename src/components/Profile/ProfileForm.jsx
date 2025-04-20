@@ -16,6 +16,7 @@ import { useUpdateProfileMutation } from "../../pages/profile/endpoints";
 import { setProfileInfoAction } from "../../slices/authSlice";
 import { toast } from "react-toastify";
 // import { updateProfile } from "@/store/profileSlice"; // مسیر دقیق رو طبق ساختار خودت تنظیم کن
+import PhoneInput from "react-phone-input-2";
 
 const ProfileForm = () => {
   const { t } = useTranslation();
@@ -23,13 +24,17 @@ const ProfileForm = () => {
   const dispatch = useDispatch();
   const [updateProfile] = useUpdateProfileMutation();
   const [formData, setFormData] = useState(profile);
-
+  const [emergencyNumber, setEmergencyNumber] = useState("");
+  const [showFull, setShowFull] = useState(false);
   useEffect(() => {
     if (profile) setFormData(profile);
   }, [profile]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    console.log(e);
+
+    const { name, value } = e.target || "";
+
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -42,14 +47,18 @@ const ProfileForm = () => {
 
   const handleSubmit = () => {
     // dispatch(setProfileInfoAction(formData));
-    updateProfile(formData).then((res) => {
-      if (res.data.status === 200) {
-        toast.success(t("ToastMessage.SuccessProfileUpdated"));
-      }
-      // dispatch(setProfileInfoAction(formData));
+    const finalEmergencyNumber =
+      emergencyNumber.length >= 6 ? `+${emergencyNumber}` : emergencyNumber;
+    updateProfile({ ...formData, emergency_number: finalEmergencyNumber }).then(
+      (res) => {
+        if (res.data.status === 200) {
+          toast.success(t("ToastMessage.SuccessProfileUpdated"));
+        }
+        // dispatch(setProfileInfoAction(formData));
 
-      // window.location.reload();
-    });
+        // window.location.reload();
+      }
+    );
   };
 
   return (
@@ -96,13 +105,29 @@ const ProfileForm = () => {
         onChange={handleChange}
         fullWidth
       />
-      <TextField
-        label={t("Profile.EmergencyNumber")}
-        name="emergency_number"
-        value={formData.emergency_number || ""}
-        onChange={handleChange}
-        fullWidth
-      />
+
+      {emergencyNumber.length >= 6 ? (
+        <PhoneInput
+          inputClass="!w-full min-h-12"
+          country={"nl"}
+          value={emergencyNumber}
+          onChange={(e) => setEmergencyNumber(e)}
+          inputProps={{
+            name: "emergency_number",
+            autoFocus: true,
+          }}
+          enableSearch
+          placeholder="شماره اضطراری"
+        />
+      ) : (
+        <TextField
+          label={t("Profile.EmergencyNumber")}
+          name="emergency_number"
+          value={emergencyNumber}
+          onChange={(e) => setEmergencyNumber(e.target.value)}
+          fullWidth
+        />
+      )}
       <FormControl fullWidth>
         <InputLabel>{t("Profile.Gender")}</InputLabel>
         <Select

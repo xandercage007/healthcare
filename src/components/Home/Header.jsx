@@ -130,9 +130,12 @@ export default function Header({ data }) {
               border: "2px solid white",
             }}
           />
-          <Typography>
-            {welcome + " " + profile.first_name + " " + profile.last_name}
-          </Typography>
+          <Box className="flex flex-col gap-1 justify-end">
+            <Typography maxWidth={"10rem"}>{welcome}</Typography>
+            <Typography maxWidth={"15rem"}>
+              {profile.first_name + " " + profile.last_name}
+            </Typography>
+          </Box>
         </Box>
         <Box
           sx={{

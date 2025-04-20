@@ -15,6 +15,7 @@ import { setNurseCall } from "../../slices/generalSlice";
 export default function NurseCall() {
   const { nurseCall } = useSelector((state) => state.general);
   const [timer, setTimer] = useState(null);
+  const { profile } = useSelector((state) => state.auth);
   const [countDown, setCountDown] = useState(5);
   const dispatch = useDispatch();
   const defaultOptions = {
@@ -27,7 +28,7 @@ export default function NurseCall() {
   };
   useEffect(() => {
     if (countDown === 0) {
-      window.location.href = "tel:+989123456789"; // شماره‌ای که میخوای تماس بگیره ارباب
+      window.location.href = `tel:${profile?.emergency_number}`;
       dispatch(setNurseCall(false));
       setCountDown(5);
       return;

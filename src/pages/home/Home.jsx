@@ -41,22 +41,22 @@ export default function Home() {
   });
   useEffect(() => {
     getBloodPressure().then((res) =>
-      setData((prev) => ({ ...prev, bloodPressure: res.data?.data }))
+      setData((prev) => ({ ...prev, bloodPressure: res.data?.data?.results }))
     );
     getBloodOxygen().then((res) =>
-      setData((prev) => ({ ...prev, bloodOxygen: res.data?.data }))
+      setData((prev) => ({ ...prev, bloodOxygen: res.data?.data?.results }))
     );
     getBloodSugar().then((res) =>
-      setData((prev) => ({ ...prev, bloodSugar: res.data?.data }))
+      setData((prev) => ({ ...prev, bloodSugar: res.data?.data?.results }))
     );
     getCholestrol().then((res) =>
-      setData((prev) => ({ ...prev, cholestrol: res.data?.data.results }))
+      setData((prev) => ({ ...prev, cholestrol: res.data?.data?.results }))
     );
     getHeartRate().then((res) =>
-      setData((prev) => ({ ...prev, heartRate: res.data?.data }))
+      setData((prev) => ({ ...prev, heartRate: res.data?.data?.results }))
     );
     getWeight().then((res) =>
-      setData((prev) => ({ ...prev, weight: res.data?.data }))
+      setData((prev) => ({ ...prev, weight: res.data?.data?.results }))
     );
 
     getDrugHistory().then((res) =>

@@ -28,8 +28,9 @@ export default function ProtecedRoute() {
   useEffect(() => {
     getUser()
       .then((res) => {
+        console.log(res);
+        dispatch(setProfileInfoAction(res.data.data));
         if (!res.data.data.education) {
-          dispatch(setProfileInfoAction(res.data.data));
           // nav("/information", { replace: true });
           toast.warning(t("ToastMessage.CompleteProfile"), { delay: 2000 });
         } else {
