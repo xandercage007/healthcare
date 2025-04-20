@@ -114,6 +114,7 @@ export default function useCreateMuiTheme() {
           fontFamily: "iransans, Roboto, Helvetica, Arial, sans-serif",
           color: "white",
           button: { textTransform: "none" },
+          textAlign: "right",
         };
   const muiButton = {
     color: "--text-color",

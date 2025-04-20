@@ -4,7 +4,7 @@ import Backend from "i18next-http-backend";
 import LanguageDetector from "i18next-browser-languagedetector";
 
 // Get the stored language from localStorage or default to 'fa'
-const storedLanguage = localStorage.getItem("i18nextLng") || "en";
+const storedLanguage = localStorage.getItem("i18nextLng") || "fa";
 
 i18n
   .use(Backend)

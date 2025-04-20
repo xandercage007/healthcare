@@ -227,7 +227,7 @@ export default function Login() {
       >
         {t("Auth.SignUp")}
       </Button>
-      <ChangeLng />
+      {/* <ChangeLng /> */}
     </Box>
   );
 }

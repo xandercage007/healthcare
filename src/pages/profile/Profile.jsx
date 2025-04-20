@@ -85,12 +85,12 @@ export default function Profile() {
       icon: <Info />,
       color: "rgb(0, 210, 211)",
     },
-    {
-      id: "changelng",
-      title: t("Profile.ChangeLng"),
-      icon: <Language />,
-      color: "rgb(0, 210, 211)",
-    },
+    // {
+    //   id: "changelng",
+    //   title: t("Profile.ChangeLng"),
+    //   icon: <Language />,
+    //   color: "rgb(0, 210, 211)",
+    // },
   ];
   useEffect(() => {
     getUserInfo().then((res) => {
@@ -137,7 +137,7 @@ export default function Profile() {
               <ChangePassword setOpen={setOpen} />
             )}
             {selectedItem?.id === "chd" && <ChdRecord />}
-            {selectedItem?.id === "changelng" && <ChangeLng sx={{ mt: 2 }} />}
+            {/* {selectedItem?.id === "changelng" && <ChangeLng sx={{ mt: 2 }} />} */}
           </div>
         </SheetContent>
       </Sheet>

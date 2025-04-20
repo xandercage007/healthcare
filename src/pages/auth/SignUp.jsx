@@ -121,7 +121,7 @@ export default function SignUp() {
       >
         {t("Auth.Login")}
       </Button>
-      <ChangeLng />
+      {/* <ChangeLng /> */}
       <Otp open={openOtpModal} setOpen={setOtpModal} urlTo="/information" />
     </Box>
   );
