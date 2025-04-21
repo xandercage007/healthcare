@@ -73,7 +73,7 @@ export default function Information() {
         .then((res) => {
           console.log(res);
 
-          if (res.data.status === 200) {
+          if (res.data.status === 200 || res.data.status === 201) {
             toast.success(t("ToastMessage.SuccessRegister"), {
               onClose: () => {
                 nav("/profile");
@@ -96,7 +96,7 @@ export default function Information() {
       console.log(res);
 
       if (res.data?.data.first_name !== "" && res.data?.data.last_name !== "") {
-        nav("/", { replace: true });
+        // nav("/", { replace: true });
       } else if (res.data.status === 401) {
         localStorage.clear();
         nav("/login", { replace: true });

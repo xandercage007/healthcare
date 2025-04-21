@@ -1,22 +1,45 @@
 import { Pie } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function CHDPiChart({ contributions }) {
-  const systolic =
-    contributions?.feature_contributions?.systolic_blood_pressure
-      ?.contribution_to_risk || 0;
-  const diastolic =
-    contributions?.feature_contributions?.diastolic_blood_pressure
-      ?.contribution_to_risk || 0;
+  const { t } = useTranslation();
+  const increased = contributions?.feature_contributions
+    ? Object.entries(contributions?.feature_contributions).filter(
+        ([_, value]) => value.direction === "Increase"
+      )
+    : [];
+
+  const totalRisk = increased.reduce(
+    (sum, [_, val]) => sum + val.contribution_to_risk,
+    0
+  );
+
+  const labels = increased.map(([key]) => key.replaceAll("_", " "));
+  const values = increased.map(([_, val]) =>
+    ((val.contribution_to_risk / totalRisk) * 100).toFixed(2)
+  );
 
   const data = {
-    labels: ["Systolic BP", "Diastolic BP"],
+    labels,
     datasets: [
       {
-        data: [systolic, diastolic],
-        backgroundColor: ["#3b82f6", "#a855f7"],
+        data: values,
+        backgroundColor: [
+          "#3b82f6",
+          "#a855f7",
+          "#10b981",
+          "#f59e0b",
+          "#ef4444",
+          "#6366f1",
+          "#ec4899",
+          "#14b8a6",
+          "#8b5cf6",
+          "#f43f5e",
+        ],
         borderWidth: 1,
       },
     ],
@@ -30,18 +53,18 @@ export default function CHDPiChart({ contributions }) {
       },
       tooltip: {
         callbacks: {
-          label: (ctx) => `${ctx.label}: ${ctx.raw.toFixed(2)}`,
+          label: (ctx) => `${ctx.label}: ${ctx.raw}%`,
         },
       },
     },
   };
 
   return (
-    <div
-      className=" mx-auto p-4 bg-white rounded-xl shadow-[0px_0px_10px_rgba(0,0,0,.2)]"
-      style={{ width: "100%", height: "300px" }}
-    >
-      <Pie data={data} options={{ ...options, maintainAspectRatio: false }} />
+    <div className="w-full mx-auto p-4 bg-white rounded-xl shadow">
+      <h2 className="text-center text-lg font-semibold mb-2">
+        {t("Health.RiskFactorContribution")} ({totalRisk.toFixed(2)}%)
+      </h2>
+      <Pie data={data} options={options} />
     </div>
   );
 }

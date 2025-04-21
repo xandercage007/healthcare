@@ -88,7 +88,7 @@ export default function Header({ data }) {
     <div className="bg-[var(--bg-gray)] w-full h-72 rounded-b-[3rem] py-4 px-3 flex justify-between flex-col">
       <Dialog
         open={openCheckUp}
-        className="[&>div>div]:!w-full [&>div>div]:!m-1"
+        className="[&>div>div]:!w-full [&>div>div]:!mx-1"
       >
         <DialogActions>
           <IconButton onClick={(e) => setCheckUp(false)}>
@@ -101,6 +101,7 @@ export default function Header({ data }) {
             flexDirection: "column",
             alignItems: "center",
             gap: "10px",
+            overflowX: "hidden",
           }}
         >
           <CHDGuageChart value={data?.cardiovascular_risk_percentage} />
