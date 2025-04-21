@@ -49,7 +49,7 @@ export default function CHDBarChart({ data }) {
     typeof data?.feature_contributions !== "object"
       ? []
       : Object.entries(data?.feature_contributions)
-          .filter(([key]) => key)
+          .filter(([key]) => includeOnly.includes(key))
           .sort((a, b) => {
             // Sort first by direction, then by absolute_impact descending
             const dirA = a[1].direction === "Increase" ? 0 : 1;

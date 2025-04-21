@@ -48,6 +48,7 @@ const ProfileForm = () => {
     console.log(e);
 
     const { name, value } = e.target || "";
+    console.log(name, value);
 
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -69,7 +70,6 @@ const ProfileForm = () => {
     updateProfile({
       ...formData,
       emergency_number: finalEmergencyNumber,
-      education: finalEducation,
     }).then((res) => {
       if (res.data.status === 200) {
         toast.success(t("ToastMessage.SuccessProfileUpdated"));
@@ -172,8 +172,8 @@ const ProfileForm = () => {
         >
           <MenuItem value="single">{t("Profile.Single")}</MenuItem>
           <MenuItem value="married">{t("Profile.Married")}</MenuItem>
-          <MenuItem value="married">{t("Profile.Widowed")}</MenuItem>
-          <MenuItem value="married">{t("Profile.Divorced")}</MenuItem>
+          <MenuItem value="widowed">{t("Profile.Widowed")}</MenuItem>
+          <MenuItem value="divorced">{t("Profile.Divorced")}</MenuItem>
         </Select>
       </FormControl>
 
