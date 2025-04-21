@@ -42,7 +42,7 @@ export default function BloodGlucose({ setOpen }) {
     createBloodSugar([
       {
         ...data,
-        value: calcValue.toFixed(0),
+        value: typeInput == "mmol/L" ? calcValue.toFixed(0) : calcValue,
         measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
       },
     ]).then(

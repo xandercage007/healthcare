@@ -30,16 +30,16 @@ export default function Cholestrol({ setOpen }) {
   const [createCholestrol] = useCreateCholestrolMutation();
   const [typeInput, setTypeInput] = useState("mgdl");
   const sendData = () => {
-    setOpen(false);
-    const calcValue = typeInput === "mmoll" ? data.value * 18.0156 : data.value;
+   
+    const calcValue = typeInput == "mgdl" ? data.value : data.value * 18.0156;
+
     createCholestrol({
-      ...data,
-      value: calcValue.toFixed(0),
+      value: typeInput == "mmoll" ? calcValue.toFixed(0) : calcValue,
       measured_at: moment(data.date.toISOString()).format("YYYY-MM-DD"),
-    }).then(
-      (res) =>
-        res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"))
-    );
+    }).then((res) => {
+      setOpen(false);
+      res.data.status === 201 && toast.success(t("ToastMessage.SuccessSaved"));
+    });
   };
 
   return (
