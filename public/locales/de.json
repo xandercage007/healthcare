@@ -2,12 +2,12 @@
   "AppName": "Vivexa Gezondheidszorg App",
   "Auth": {
     "Login": "Inloggen",
-    "SignUp": "Registreren",
+    "SignUp": "Aanmelden",
     "LogOut": "Uitloggen",
     "WrongPassword": "Wachtwoord is onjuist!",
     "Success": "Je bent ingelogd",
     "EnterOtp": "Voer OTP-code in",
-    "VerifyOtp": "OTP verifiëren",
+    "VerifyOtp": "Verifieer OTP",
     "EditEmailOrPhone": "E-mail bewerken",
     "ForgotPassword": "Wachtwoord vergeten?"
   },
@@ -27,7 +27,7 @@
     "Save": "Opslaan",
     "Date": "Datum",
     "Time": "Tijd",
-    "Pressure": "Bloeddruk {{pressureType}}",
+    "Pressure": "Druk {{pressureType}}",
     "Heart": "Hartslag (Bpm)",
     "Oxygen": "Zuurstof (%)",
     "Glucose": "Glucose ({{type}})",
@@ -53,7 +53,7 @@
     "Welcome4": "Goedenacht",
     "Condition": "Jouw conditie",
     "AccountDetails": "Accountgegevens",
-    "Permissions": "Machtigingen",
+    "Permissions": "Rechten",
     "ChangePassword": "Wachtwoord wijzigen",
     "OldPassword": "Oud wachtwoord",
     "NewPassword": "Nieuw wachtwoord",
@@ -67,9 +67,9 @@
     "LogOut": "Uitloggen",
     "FirstName": "Voornaam",
     "LastName": "Achternaam",
-    "FatherName": "Vadersnaam",
+    "FatherName": "Vaders naam",
     "Education": "Opleiding",
-    "Terms": "Algemene voorwaarden",
+    "Terms": "Voorwaarden",
     "Privacy": "Privacy & beleid",
     "EditProfile": "Profiel bewerken",
     "Phone": "Telefoon",
@@ -79,7 +79,7 @@
     "MaritalStatus": "Burgerlijke staat",
     "Single": "Alleenstaand",
     "Married": "Getrouwd",
-    "Widowed": "Weduwnaar/weduwe",
+    "Widowed": "Weduwe/Weduwnaar",
     "Divorced": "Gescheiden",
     "City": "Stad",
     "Country": "Land",
@@ -89,7 +89,7 @@
     "EmploymentStatus": "Werkstatus",
     "Govermental": "Overheid",
     "Both": "Beide",
-    "SelfEmployed": "Zelfstandige",
+    "SelfEmployed": "Zelfstandig",
     "UnEmployed": "Werkloos",
     "Illiterate": "Ongeletterd",
     "Diploma": "Diploma",
@@ -102,7 +102,7 @@
   },
   "Home": {
     "CheckUp": "Controle",
-    "Consult": "AI-consult"
+    "Consult": "AI Consult"
   },
   "Errors": {
     "WrongPassword": "Wachtwoord is onjuist!",
@@ -110,8 +110,9 @@
     "UsernameNotAvailable": "Gebruikersnaam niet beschikbaar",
     "RequiredField": "{{fieldName}} is verplicht",
     "LoginFailed": "Gebruikersnaam of wachtwoord is onjuist!",
-    "TermsNotAgree": "Je hebt de algemene voorwaarden niet geaccepteerd",
-    "Min8Char": "Moet 8 tekens bevatten, één hoofdletter, één kleine letter"
+    "TermsNotAgree": "Je hebt de voorwaarden niet geaccepteerd",
+    "Min8Char": "Moet 8 tekens bevatten, één hoofdletter, één kleine letter",
+    "EmergencyNumberError": "Het noodnummer moet een prefix hebben, voorbeeld: 31112546"
   },
   "Health": {
     "Health": "Gezondheid",
@@ -132,30 +133,32 @@
     "Diseases": "Ziektegeschiedenis",
     "AreYouAllergic": "Ben je allergisch voor medicijnen?",
     "AllergicType": "Type allergische medicatie",
-    "MedicineHistory": "Medicijngebruiksgeschiedenis",
+    "MedicineHistory": "Medicatiegeschiedenis",
     "UsedMedicine": "Gebruikte medicatie",
     "DrugUsedHistory": "Rook je?",
     "DrugType": "Type drug",
     "UsePeriod": "Gebruiksperiode",
     "DailyConsumption": "Aantal sigaretten per dag",
     "DateDeparture": "Vertrekdatum",
-    "Type1Diabetes": "Type 1 diabetes",
-    "Type2Diabetes": "Type 2 diabetes",
+    "Type1Diabetes": "Type 1 Diabetes",
+    "Type2Diabetes": "Type 2 Diabetes",
     "Hypertension": "Hypertensie (HTN)",
     "HadYouStroke": "Heb je een beroerte gehad?",
-    "ChronicConditionForm": "Formulier voor chronische aandoeningen",
+    "ChronicConditionForm": "Chronische aandoening formulier",
     "DiagnosisDate": "Diagnosedatum",
     "Height": "Lengte",
-    "MedicineUseHistory": "Geschiedenis van antihypertensieve medicatie"
+    "MedicineUseHistory": "Geschiedenis van antihypertensiva",
+    "RiskFactorContribution": "Bijdrage risicofactor",
+    "AbsoluteImpact": "Absolute impact"
   },
   "General": {
-    "SupportTitle": "Hulp nodig of een vraag over ons programma? Ons toegewijde team staat voor je klaar.",
+    "SupportTitle": "Hulp nodig of een vraag over ons programma? Ons toegewijde team staat klaar om te helpen.",
     "SupportTitle2": "Voor snelle ondersteuning en effectieve oplossingen, neem gerust contact met ons op.",
     "SupportTel": "Neem direct contact met ons op via {{phone}}",
     "SupportEmail": "Stuur ons een e-mail naar {{email}}",
-    "AboutUsDescription": "Vivexa Gezondheidsmonitoring Platform is een baanbrekende startup die kunstmatige intelligentie en innovatieve technologie gebruikt om de kwaliteit en toegankelijkheid van gezondheidszorgdiensten te verbeteren. Dit platform gebruikt AI om medische dossiers van patiënten te analyseren, gepersonaliseerde en vroege diagnoses te stellen en de algehele gezondheidsresultaten te verbeteren. De startup maakt real-time monitoring van de gezondheid van patiënten mogelijk via slimme apparaten en maakt gebruik van cloudgebaseerde diensten om de efficiëntie en effectiviteit te vergroten. Het integreert gegevens en analyses om geïnformeerde besluitvorming te ondersteunen. Kortom, het Balin Virtuele Gezondheidszorgplatform is een krachtige oplossing die zowel patiënten als zorgverleners in staat stelt om de focus te verleggen van behandeling naar preventie, waardoor de zorgkosten uiteindelijk worden verlaagd.",
-    "TermsAndConditions": "Vivexa is een slimme oplossing voor zelfzorg, ontworpen voor personen die zelfmonitoringapparaten en bijbehorende apps gebruiken om hun gezondheidsgegevens bij te houden. Het gebruik van de Vivexa-app impliceert jouw acceptatie van monitoring op afstand; het is echter geen vervanging voor persoonlijke medische consulten. Jij bent als enige verantwoordelijk voor de nauwkeurigheid en betrouwbaarheid van de informatie die je aan de app verstrekt. Vivexa aanvaardt geen aansprakelijkheid voor fouten die voortkomen uit onnauwkeurige of misleidende gegevens. Upload geen illegale, aanstootgevende of rechten schendende inhoud.",
-    "PrivacyDescriptions": "Vivexa hecht grote waarde aan gebruikersprivacy en beschermt al jouw persoonlijke en medische informatie met hoge beveiligingsstandaarden. De verzamelde gegevens worden uitsluitend gebruikt voor het leveren van gezondheidszorg en medische diensten op afstand en worden nooit zonder jouw toestemming gedeeld met derden of organisaties. Door deze applicatie te gebruiken, ga je akkoord met dit beleid.",
+    "AboutUsDescription": "Vivexa Gezondheidsmonitoring Platform is een pionierende startup die kunstmatige intelligentie en innovatieve technologie gebruikt om de kwaliteit en toegankelijkheid van gezondheidszorgdiensten te verbeteren. Dit platform gebruikt AI om medische dossiers van patiënten te analyseren, gepersonaliseerde en vroege diagnoses te stellen en de algehele gezondheidsresultaten te verbeteren. De startup maakt real-time monitoring van de gezondheid van patiënten mogelijk via slimme apparaten en gebruikt cloud-gebaseerde diensten om de efficiëntie en effectiviteit te verhogen. Het integreert gegevens en analyses om geïnformeerde besluitvorming te ondersteunen. Over het algemeen is het Balin Virtuele Gezondheidszorg Platform een krachtige oplossing die zowel patiënten als zorgverleners in staat stelt om de focus te verleggen van behandeling naar preventie, wat uiteindelijk de zorgkosten verlaagt.",
+    "TermsAndConditions": "Vivexa is een slimme zelfzorgoplossing ontworpen voor individuen die zelfmonitoringapparaten en bijbehorende apps gebruiken om hun gezondheidsgegevens bij te houden. Het gebruik van de Vivexa-app impliceert uw acceptatie van monitoring op afstand; het is echter geen vervanging voor persoonlijke medische consulten. U bent als enige verantwoordelijk voor de nauwkeurigheid en betrouwbaarheid van de informatie die u aan de app verstrekt. Vivexa aanvaardt geen aansprakelijkheid voor fouten als gevolg van onnauwkeurige of misleidende gegevens. Upload geen illegale, aanstootgevende of rechten-schendende inhoud.",
+    "PrivacyDescriptions": "Vivexa hecht veel waarde aan gebruikersprivacy en beschermt al uw persoonlijke en medische informatie met hoge beveiligingsnormen. De verzamelde gegevens worden uitsluitend gebruikt voor het leveren van gezondheidszorg en medische diensten op afstand en worden nooit gedeeld met derden of organisaties zonder uw toestemming. Door deze applicatie te gebruiken, gaat u akkoord met dit beleid.",
     "HowAreYou": "Hoe voel je je vandaag?",
     "RecordConditions": "Registreer je condities"
   },
@@ -166,6 +169,6 @@
     "SuccessSaved": "Succesvol opgeslagen",
     "SuccessProfileUpdated": "Profiel succesvol bijgewerkt",
     "CompleteEducation": "Vul de opleidingsinformatie in je profiel in",
-    "CompleteProfile": "Vul je profiel aan"
+    "CompleteProfile": "Vul je profiel in"
   }
 }

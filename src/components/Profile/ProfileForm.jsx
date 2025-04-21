@@ -26,6 +26,20 @@ const ProfileForm = () => {
   const [formData, setFormData] = useState(profile);
   const [emergencyNumber, setEmergencyNumber] = useState("");
   const [showFull, setShowFull] = useState(false);
+  //  [
+  //    {  "Illiterate":"0" },
+  //    {  "Incomplete high school or less":"1" },
+  //    {  "Diploma":"2" },
+  //    { "Associate degree or Technical & Vocational Organization":"3" },
+  //    { "Bachelor or more":"4" },
+  //  ];
+  const edu = {
+    0: t("Profile.Illiterate"),
+    1: t("Profile.HighSchool"),
+    2: t("Profile.Diploma"),
+    3: t("Profile.Associate"),
+    4: t("Profile.Bachelor"),
+  };
   useEffect(() => {
     if (profile) setFormData(profile);
   }, [profile]);
@@ -49,16 +63,21 @@ const ProfileForm = () => {
     // dispatch(setProfileInfoAction(formData));
     const finalEmergencyNumber =
       emergencyNumber.length >= 6 ? `+${emergencyNumber}` : emergencyNumber;
-    updateProfile({ ...formData, emergency_number: finalEmergencyNumber }).then(
-      (res) => {
-        if (res.data.status === 200) {
-          toast.success(t("ToastMessage.SuccessProfileUpdated"));
-        }
-        // dispatch(setProfileInfoAction(formData));
-
-        // window.location.reload();
-      }
+    const finalEducation = Object.keys(edu).find(
+      (key) => edu[key] === formData.education
     );
+    updateProfile({
+      ...formData,
+      emergency_number: finalEmergencyNumber,
+      education: finalEducation,
+    }).then((res) => {
+      if (res.data.status === 200) {
+        toast.success(t("ToastMessage.SuccessProfileUpdated"));
+      }
+      // dispatch(setProfileInfoAction(formData));
+
+      // window.location.reload();
+    });
   };
 
   return (
@@ -117,10 +136,11 @@ const ProfileForm = () => {
             autoFocus: true,
           }}
           enableSearch
-          placeholder="شماره اضطراری"
+          placeholder={t("Profile.EmergencyNumber")}
         />
       ) : (
         <TextField
+          type="tel"
           label={t("Profile.EmergencyNumber")}
           name="emergency_number"
           value={emergencyNumber}
@@ -227,7 +247,9 @@ const ProfileForm = () => {
         <Select
           required
           name="education"
-          value={formData.education || "0"}
+          value={Object.keys(edu).find(
+            (key) => edu[key] === formData.education
+          )}
           onChange={handleChange}
           label={t("Profile.Education")}
         >

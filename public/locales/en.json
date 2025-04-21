@@ -147,7 +147,9 @@
     "ChronicConditionForm": "Chronic Condition Form",
     "DiagnosisDate": "Diagnosis Date",
     "Height": "Height",
-    "MedicineUseHistory": "Antihypertensive medications history"
+    "MedicineUseHistory": "Antihypertensive medications history",
+    "RiskFactorContribution": "Risk Factor Contribution",
+    "AbsoluteImpact": "Absolute Impact"
   },
   "General": {
     "SupportTitle": "Need assistance or have a question about our program? Our dedicated team is here to help.",
