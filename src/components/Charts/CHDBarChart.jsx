@@ -42,7 +42,15 @@ export default function CHDBarChart({ data }) {
     "cigarettes_per_day",
     "heart_rate",
     "blood_glucose_level",
+    "is_smoking",
+    "cigarettes_per_day",
+    "body_mass_index",
+    "is_diabetic",
     "is_use_anti_hypertensive_medication",
+    "heart_rate",
+    "blood_glucose_level",
+    "is_had_stroke",
+    "is_hypertensive",
   ];
 
   const features =
