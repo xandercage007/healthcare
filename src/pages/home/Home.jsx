@@ -16,6 +16,7 @@ import {
   useGetWeightMutation,
 } from "./endpoints";
 import { toast } from "react-toastify";
+import { useGetHeightMutation } from "../../components/HealthPressure/endpoints";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ export default function Home() {
   const [getHeartRate] = useGetHeartRateMutation();
   const [getCholestrol] = useGetCholestrolMutation();
   const [getBmi] = useGetBmiMutation();
+  const [getHeight] = useGetHeightMutation();
   const [getWeight] = useGetWeightMutation();
   const [getDrugHistory] = useGetDrugHistoryMutation();
   const [getCheckUp] = useGetCheckUpMutation();
@@ -55,10 +57,19 @@ export default function Home() {
     getHeartRate().then((res) =>
       setData((prev) => ({ ...prev, heartRate: res.data?.data?.results }))
     );
-    getWeight().then((res) =>
-      setData((prev) => ({ ...prev, weight: res.data?.data?.results }))
-    );
-
+    getWeight().then((res) => {
+      setData((prev) => ({ ...prev, weight: res.data?.data?.results }));
+      localStorage.setItem("weight", res.data?.data?.results[0].value);
+    });
+    getHeight().then((res) => {
+      localStorage.setItem(
+        "height",
+        (res.data?.data?.results[0].value / 100).toFixed(2)
+      );
+    });
+    getBmi().then((res) => {
+      localStorage.setItem("bmi", res.data?.data?.results[0].value);
+    });
     getDrugHistory().then((res) =>
       setData((prev) => ({ ...prev, drugHistory: res.data?.data }))
     );

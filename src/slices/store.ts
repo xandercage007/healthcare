@@ -18,7 +18,8 @@ const authMiddleware = (api) => (next) => (action) => {
       action.meta.arg.endpointName !== "getDrugHistory" &&
       action.meta.arg.endpointName !== "getCheckUp" &&
       action.meta.arg.endpointName !== "getUserInfoFetch" &&
-      action.meta.arg.endpointName !== "checkToken"
+      action.meta.arg.endpointName !== "checkToken" &&
+      action.meta.arg.endpointName !== "getBmi"
     ) {
       toast.error(
         `${action.payload.status} | ${

@@ -21,17 +21,19 @@ import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch, useSelector } from "react-redux";
-import { useInitUserMutation } from "./endpoints";
+import { useCheckTokenMutation, useInitUserMutation } from "./endpoints";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
 import { useGetUserInfoFetchMutation } from "../profile/endpoints";
+import { isAuthAction } from "../../slices/authSlice";
 export default function Information() {
   const { t } = useTranslation();
   const [gender, setGender] = useState("male");
   const [open, setOpen] = useState(false);
   const [agree, setAgree] = useState(false);
   const [getUser] = useGetUserInfoFetchMutation();
+  const [checkToken] = useCheckTokenMutation();
   const dispatch = useDispatch();
   const nav = useNavigate();
   const [initUser] = useInitUserMutation();
@@ -100,6 +102,11 @@ export default function Information() {
       } else if (res.data.status === 401) {
         localStorage.clear();
         nav("/login", { replace: true });
+      }
+    });
+    checkToken({ refresh: localStorage.getItem("refresh") }).then((res) => {
+      if (res.data.status === 200) {
+        localStorage.setItem("token", res.data.data.access);
       }
     });
   }, []);
