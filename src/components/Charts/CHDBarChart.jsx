@@ -42,14 +42,22 @@ export default function CHDBarChart({ data }) {
     "cigarettes_per_day",
     "heart_rate",
     "blood_glucose_level",
+    "is_smoking",
+    "cigarettes_per_day",
+    "body_mass_index",
+    "is_diabetic",
     "is_use_anti_hypertensive_medication",
+    "heart_rate",
+    "blood_glucose_level",
+    "is_had_stroke",
+    "is_hypertensive",
   ];
 
   const features =
     typeof data?.feature_contributions !== "object"
       ? []
       : Object.entries(data?.feature_contributions)
-          .filter(([key]) => key)
+          .filter(([key]) => includeOnly.includes(key))
           .sort((a, b) => {
             // Sort first by direction, then by absolute_impact descending
             const dirA = a[1].direction === "Increase" ? 0 : 1;
