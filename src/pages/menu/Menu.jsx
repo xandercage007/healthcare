@@ -46,14 +46,20 @@ import Cholestrol from "../../components/HealthPressure/Cholestrol";
 import DrugHistory from "../../components/HealthPressure/DrugHistory";
 import ChdRecord from "../../components/HealthPressure/ChdRecord";
 import DiseasesRecord from "../../components/HealthPressure/DiseasesRecord";
+import { useCreateBmiMutation } from "../../components/HealthPressure/endpoints";
 
 export default function Menu() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [data, setData] = useState({
+    measured_type: "gregorian",
+    measured_at: null,
+    value: null,
+  });
   const [selectedItem, setSelectedItem] = useState(null);
+  const [createBmi] = useCreateBmiMutation();
   const [getUser] = useGetUserInfoFetchMutation();
   const dispatch = useDispatch();
-  const { profile } = useSelector((state) => state.auth);
   const profileItmes = [
     {
       id: "blood",
@@ -117,11 +123,24 @@ export default function Menu() {
       color: "#1289A7",
     },
   ];
-  // useEffect(() => {
-  //   getUser().then((res) => {
-  //     dispatch(setProfileInfoAction(res.data.data));
-  //   });
-  // }, []);
+  useEffect(() => {
+    if (
+      localStorage.getItem("weight") &&
+      localStorage.getItem("height") &&
+      !localStorage.getItem("bmi")
+    ) {
+      const height = localStorage.getItem("height");
+      const weight = localStorage.getItem("weight");
+      const calcBmi = weight / (height * height);
+      createBmi([
+        {
+          measured_type: "gregorian",
+          measured_at: moment().format("YYYY-MM-DD"),
+          value: calcBmi.toFixed(2),
+        },
+      ]);
+    }
+  }, []);
   const handleOpen = (item) => {
     setSelectedItem(item);
 
