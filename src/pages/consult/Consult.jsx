@@ -35,7 +35,7 @@ export default function Consult() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
   useEffect(() => {
-    createChat({ question: "hi", topic_title: "hi" }).then((res) =>
+    createChat({ question: "سلام", topic_title: "سلام" }).then((res) =>
       setMessages((prev) => [
         ...prev,
         { sender: "bot", text: res.data.data.answer },
@@ -85,18 +85,18 @@ export default function Consult() {
           alignItems: "center",
         }}
       >
-        <IconButton
-          onClick={(e) => nav("/")}
-          sx={{ color: "var(--color-white)" }}
-        >
-          <ArrowBack />
-        </IconButton>
         <Typography
           variant="h6"
           className="flex justify-center gap-2 items-center"
         >
           {t("Home.Consult")}
         </Typography>
+        <IconButton
+          onClick={(e) => nav("/")}
+          sx={{ color: "var(--color-white)" }}
+        >
+          <ArrowBack />
+        </IconButton>
       </Box>
 
       <Box

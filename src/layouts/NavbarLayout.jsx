@@ -84,6 +84,29 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                 }}
               >
                 <Box
+                  onClick={(e) => nav("/menu")}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "10px",
+                    maxWidth: "10rem",
+                    border: "2px solid white",
+                    backgroundColor: "var(--background-page)",
+                    borderRadius: "50%",
+                    width: "2.8rem",
+                    height: "2.8rem",
+                  }}
+                >
+                  <WindowOutlined />
+                </Box>
+                <Box>
+                  <Typography>
+                    {pathname.split("/").toString().charAt(1).toUpperCase() +
+                      pathname.split("/").toString().slice(2)}
+                  </Typography>
+                </Box>
+                <Box
                   sx={{
                     display: "flex",
                     justifyContent: "center",
@@ -100,29 +123,6 @@ export default function NavbarLayout({ children, styleObject = {} }) {
                 >
                   <ArrowBackOutlined />
                   {/* <Typography>{t("Profile.Welcome")}</Typography> */}
-                </Box>
-                <Box>
-                  <Typography>
-                    {pathname.split("/").toString().charAt(1).toUpperCase() +
-                      pathname.split("/").toString().slice(2)}
-                  </Typography>
-                </Box>
-                <Box
-                  onClick={(e) => nav("/menu")}
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "10px",
-                    maxWidth: "10rem",
-                    border: "2px solid white",
-                    backgroundColor: "var(--background-page)",
-                    borderRadius: "50%",
-                    width: "2.8rem",
-                    height: "2.8rem",
-                  }}
-                >
-                  <WindowOutlined />
                 </Box>
               </Box>
             )}

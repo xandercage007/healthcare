@@ -7,21 +7,30 @@ export default function useCreateMuiTheme() {
   // const {
   //   i18n: { dir, language },
   // } = useTranslation();
-  const dir = () => "ltr";
-  const language = "en";
+  const dir = () => "rtl";
+  const language = "fa";
 
   // Configuration for rtl theme
   const textFieldRight =
     dir() === "rtl"
       ? {
+          "& .MuiInputBase-input": { zIndex: 9 },
+          "& .MuiSelect-icon": {
+            zIndex: 99999,
+          },
+          "& .MuiFormHelperText-root": {
+            color: "red",
+            fontWeight: 500,
+          },
           "& label": {
             transformOrigin: "top right",
             left: "auto",
             right: "30px",
             fontSize: "16px",
+            top: "-10px",
           },
           "& label.Mui-focused": {
-            color: "#949494",
+            color: "black",
             fontSize: "16px",
             top: "-10px",
           },
@@ -37,6 +46,7 @@ export default function useCreateMuiTheme() {
           "& .MuiInputBase-root.Mui-focused": { border: "none" },
           "& .MuiInputBase-root .MuiOutlinedInput-input": {
             boxShadow: "none",
+            borderColor: "var(--primary-color)",
             paddingBlock: "12.5px",
           },
           "& .MuiOutlinedInput-notchedOutline": {
@@ -47,8 +57,9 @@ export default function useCreateMuiTheme() {
           },
           "& .MuiInputBase-root.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline":
             {
-              borderColor: "var(--form-border)",
+              borderColor: "none",
               borderWidth: "1px",
+              backgroundColor: "white",
             },
           "& .MuiInputBase-root.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
             {

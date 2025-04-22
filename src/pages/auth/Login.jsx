@@ -167,7 +167,7 @@ export default function Login() {
               color: "var(--color-white)",
             }}
           >
-            Reset password
+            {t("Labels.ResetPassword")}
           </Button>
         </DialogActions>
       </Dialog>

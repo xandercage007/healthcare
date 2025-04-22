@@ -4,6 +4,7 @@ import {
   ArrowRightOutlined,
   FavoriteBorder,
   HourglassEmpty,
+  KeyboardArrowLeft,
   KeyboardArrowRight,
 } from "@mui/icons-material";
 import { Box, Button, Icon, Typography } from "@mui/material";
@@ -21,12 +22,19 @@ export default function ProfileItem({
       className="w-full flex justify-between items-center relative h-16 !bg-[var(--bg-gray)] !rounded-[20px] "
     >
       <Box
+        sx={{ marginInline: "auto" }}
+        className="left-1 flex items-center justify-between absolute backdrop:blur-sm bg-transparent p-2 gap-4"
+      >
+        <KeyboardArrowLeft />
+      </Box>
+      <Box
         sx={{
+          direction: "rtl",
           marginInline: "auto",
           backgroundColor: "transparent",
           backdropFilter: "blur(5px)",
         }}
-        className="absolute left-1 backdrop:blur-sm flex justify-between items-center gap-4 rounded-[20px]"
+        className="absolute right-1 backdrop:blur-sm flex justify-between items-center gap-4 rounded-[20px]"
       >
         <Button
           className="flex justify-center items-center"
@@ -51,12 +59,6 @@ export default function ProfileItem({
         <Box className="flex justify-center items-start">
           <Typography>{title}</Typography>
         </Box>
-      </Box>
-      <Box
-        sx={{ marginInline: "auto" }}
-        className="right-1 flex items-center justify-between absolute backdrop:blur-sm bg-transparent p-2 gap-4"
-      >
-        <KeyboardArrowRight />
       </Box>
     </Button>
   );

@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 import NurseCall from "./components/NurseCall/NurseCall";
 import TrackPageView from "./components/GoogleTagManager/TrackPageView";
 function App() {
-  const dir = () => "ltr";
+  const dir = () => "rtl";
   const theme = useCreateMuiTheme();
   const router = Routes();
 

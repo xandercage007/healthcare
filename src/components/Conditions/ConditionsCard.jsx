@@ -54,7 +54,7 @@ export default function ConditionsCard({
           backgroundColor: "transparent",
           backdropFilter: "blur(5px)",
         }}
-        className="absolute left-1 backdrop:blur-sm flex justify-between items-center gap-4 rounded-[20px]"
+        className="absolute right-1 backdrop:blur-sm flex justify-between items-center gap-4 rounded-[20px]"
       >
         <Button
           className="flex justify-center items-center"
@@ -84,7 +84,7 @@ export default function ConditionsCard({
       </Box>
       <Box
         sx={{ marginInline: "auto" }}
-        className="right-1 flex items-center justify-between absolute backdrop:blur-sm bg-transparent p-2 gap-4"
+        className="left-1 flex items-center justify-between absolute backdrop:blur-sm bg-transparent p-2 gap-4"
       >
         <div className="w-2 h-2 bg-[var(--primary-color)] rounded-full" />
         <Typography fontSize={".8rem"}>

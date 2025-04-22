@@ -44,7 +44,8 @@
     "New": "جدید",
     "MgDl": "میلی‌گرم/دسی‌لیتر",
     "Mmoll": "میلی‌مول/لیتر",
-    "SelectTypeInput": "نوع ورودی را انتخاب کنید"
+    "SelectTypeInput": "نوع ورودی را انتخاب کنید",
+    "ResetPassword": "بازنشانی رمزعبور"
   },
   "Profile": {
     "Welcome": "صبح بخیر",

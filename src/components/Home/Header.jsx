@@ -176,7 +176,7 @@ export default function Header({ data }) {
             minWidth: "80px",
             height: "3rem",
             padding: "0.5rem 2rem",
-            pl: ".5rem",
+            pr: ".5rem",
             color: "var(--text-primary)",
             borderRadius: "3rem",
             background: getButtonColor(),
@@ -191,7 +191,7 @@ export default function Header({ data }) {
               borderRadius: "50%",
               padding: ".3rem",
               fontSize: "1.8rem",
-              mr: "16px",
+              ml: "16px",
             }}
           />
           {t("Home.CheckUp")}
@@ -204,7 +204,7 @@ export default function Header({ data }) {
             minWidth: "80px",
             height: "3rem",
             padding: "0.5rem 2rem",
-            pl: ".5rem",
+            pr: ".5rem",
             color: "var(--text-primary)",
             borderRadius: "3rem",
             background: "#FFA07F",
@@ -212,7 +212,7 @@ export default function Header({ data }) {
             overflow: "hidden",
           }}
         >
-          <img src={chatbot} className="object-contain w-8 h-8 mr-2" />
+          <img src={chatbot} className="object-contain w-8 h-8 ml-2" />
           {/* <ChatOutlined
             fontSize="medium"
             sx={{
