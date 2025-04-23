@@ -129,7 +129,7 @@ export default function BloodPressure({ setOpen }) {
             onChange={(e) => setData({ ...data, diastolic: e.target.value })}
             slotProps={{
               input: {
-                endAdornment: (
+                startAdornment: (
                   <InputAdornment position="end" sx={{ zIndex: 9999 }}>
                     <BloodtypeOutlined fontSize="medium" />
                   </InputAdornment>

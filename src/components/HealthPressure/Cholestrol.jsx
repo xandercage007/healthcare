@@ -90,7 +90,7 @@ export default function Cholestrol({ setOpen }) {
             onChange={(e) => setData({ ...data, value: e.target.value })}
             slotProps={{
               input: {
-                endAdornment: (
+                startAdornment: (
                   <InputAdornment position="end" sx={{ zIndex: 9999 }}>
                     <Scale fontSize="medium" />
                   </InputAdornment>

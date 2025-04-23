@@ -99,7 +99,7 @@ export default function BloodGlucose({ setOpen }) {
             value={data.value}
             slotProps={{
               input: {
-                endAdornment: (
+                startAdornment: (
                   <InputAdornment position="end" sx={{ zIndex: 9999 }}>
                     <MedicalInformationOutlined fontSize="medium" />
                   </InputAdornment>

@@ -76,7 +76,7 @@ export default function BloodOxygen({ setOpen }) {
             value={data.value}
             slotProps={{
               input: {
-                endAdornment: (
+                startAdornment: (
                   <InputAdornment position="end" sx={{ zIndex: 9999 }}>
                     <MonitorHeartOutlined fontSize="medium" />
                   </InputAdornment>

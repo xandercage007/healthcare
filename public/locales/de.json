@@ -44,7 +44,9 @@
     "New": "Nieuw",
     "MgDl": "mg/dl",
     "Mmoll": "mmol/L",
-    "SelectTypeInput": "Selecteer invoertype"
+    "SelectTypeInput": "Selecteer invoertype",
+    "AddNew": "Neu hinzufügen",
+    "Edit": "bearbeiten"
   },
   "Profile": {
     "Welcome": "Goedemorgen",

@@ -1,13 +1,23 @@
-import { Divider, ListItem, Typography } from "@mui/material";
+import { Edit } from "@mui/icons-material";
+import { Button, Divider, ListItem, Typography } from "@mui/material";
 import { Box, List } from "@mui/material";
 import moment from "moment";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-export default function ProfileInfo({ profile = {} }) {
+export default function ProfileInfo({ profile = {}, setOpen, setOpenEdit }) {
   const { t } = useTranslation();
   return (
     <Box className={""}>
+      <Button
+        onClick={(e) => {
+          setOpen(false);
+          setOpenEdit(true);
+        }}
+        startIcon={<Edit />}
+      >
+        {t("Labels.Edit")}
+      </Button>
       <List>
         <ListItem className="flex flex-col gap-1 !items-start">
           <Typography fontWeight={700}>{t("Profile.BirthDate")}</Typography>

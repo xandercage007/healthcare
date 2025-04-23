@@ -7,10 +7,11 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function CHDPiChart({ contributions }) {
   const { t } = useTranslation();
+  const includeOnlynot = ["gender", "education"];
   const increased = contributions?.feature_contributions
-    ? Object.entries(contributions?.feature_contributions).filter(
-        ([_, value]) => value.direction === "Increase"
-      )
+    ? Object.entries(contributions?.feature_contributions)
+        .filter(([_, value]) => value.direction === "Increase")
+        .filter(([key]) => !includeOnlynot.includes(key))
     : [];
 
   const totalRisk = increased.reduce(
