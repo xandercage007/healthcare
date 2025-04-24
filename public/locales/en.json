@@ -44,7 +44,9 @@
     "New": "New",
     "MgDl": "mg/dl",
     "Mmoll": "mmol/L",
-    "SelectTypeInput": "Select type input"
+    "SelectTypeInput": "Select type input",
+    "AddNew": "Add New",
+    "Edit": "Edit"
   },
   "Profile": {
     "Welcome": "Good morning",

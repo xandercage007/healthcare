@@ -128,7 +128,11 @@ export default function Profile() {
           <h2 className="text-xl font-bold">{selectedItem?.title}</h2>
           <div className="mt-2 text-gray-600">
             {selectedItem?.id === "account" && (
-              <ProfileInfo profile={profile} />
+              <ProfileInfo
+                profile={profile}
+                setOpen={setOpen}
+                setOpenEdit={setOpenEdit}
+              />
             )}
             {selectedItem?.id === "support" && <SupportProfile />}
             {selectedItem?.id === "aboutus" && <AboutUs />}
